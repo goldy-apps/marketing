@@ -1,0 +1,18 @@
+Goldy Magic Marketing | 20261213-0800
+基准 main: 2d0305d4382d4fe28b7c3012b0314f307ec43390
+状态: 增量候选；未提交、未部署。
+
+通过（Chromium，隔离加载新业务 HTML/CSS/JS；320/375/390/430/900 CSS px）：
+- 五个底部导航切换，业务页面无整个文档横向溢出。
+- 预约页仅日历，无统计卡与功能网格；4个员工列、15分钟刻度、按时长放置的11条虚拟预约。
+- 前后日、今天、示例新增、编辑、取消，员工时段重叠检测。
+- 语言适配器 zh/en 业务文案切换；JavaScript 语法及运行时无异常。
+- 未开放业务仅显示待开发说明，不输入真实客户身份；预约数据仅内存、刷新恢复演示。
+
+未验 / 待开发：
+- 真实原图、共享表头 CSS/JS 与完整站点联合测试：容器无法下载 GitHub 原文件；已通过 GitHub 读取共享脚本并对照其接口；本包不覆盖共享组件，隔离测试不能替代完整站点验收。
+- 原生 iPhone/Android 安装、原共享引导与真实登录、云同步：未验。实际顾客前台、收款、短信、商家资源及员工排班、拖拽：未实现。
+- 主题色复用现有定稿翡翠绿 CSS 配色，未对正式图标重新像素取样。
+- GitHub 写入权限403（Resource not accessible by integration），无法提交、同步主站和其他应用规则本或验证线上。
+
+发布交接：先核对上述基准 SHA；如 main 已前移，重新合并而非覆盖。仅将 index.html、manifest.webmanifest、marketing-v1.css、marketing-v1.js、GOLDY-APPS-COMMON-RULES.md、DEVELOPMENT-RULES.md、README.md、TEST-REPORT.txt 按相同路径合入营销仓库。保留 app-icon.jpg、goldy-header.css、goldy-header.js 和其他现有文件。执行原图/表头/语言/安装指引完整回归后发布；按通用规则把更新后的同一通用规则本同步至主站及其他五个应用规则本，非营销应用业务代码不动。不得把本包称为真实营业系统。

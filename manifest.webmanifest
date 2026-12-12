@@ -5,15 +5,10 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fff7ea",
-  "theme_color": "#fff7ea",
+  "background_color": "#f3fff2",
+  "theme_color": "#d4f0d7",
   "icons": [
-    {
-      "src": "app-icon.jpg",
-      "sizes": "1536x1536",
-      "type": "image/jpeg",
-      "purpose": "any"
-    }
+    {"src":"app-icon.jpg","sizes":"1536x1536","type":"image/jpeg","purpose":"any"}
   ],
   "lang": "en"
 }
