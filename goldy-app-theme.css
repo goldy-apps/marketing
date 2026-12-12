@@ -1,0 +1,14 @@
+/* marketing: approved brand palette; only color, no business or layout changes. */
+:root{--ga-ink:#286745;--ga-edge:#B8D6BE;--ga-soft:#F3FFF2;--ga-light:#E4F5E8;--ga-mid:#9ED8AC;--ga-deep:#569B6D;--ga-gradient:linear-gradient(135deg,var(--ga-light) 0%,var(--ga-mid) 40%,#fff 62%,var(--ga-light) 82%,var(--ga-mid) 100%);--ga-selected:linear-gradient(135deg,var(--ga-light),var(--ga-mid),var(--ga-light));--ga-action:linear-gradient(135deg,var(--ga-light),var(--ga-mid));}
+
+:root{--brand:var(--ga-ink);--soft:var(--ga-soft);--edge:var(--ga-edge);--highlight:var(--ga-mid);--bg:var(--ga-soft)}
+body[data-goldy-header-theme="green"]{--gh-ink:var(--ga-ink);--gh-border:var(--ga-edge);--gh-selected:var(--ga-mid);--gh-soft:var(--ga-soft);--gh-bg:var(--ga-gradient)}
+header{background:var(--ga-soft)}
+.page-heading h1,h2{color:var(--ga-ink)}
+.primary{background:var(--ga-action);color:var(--ga-ink);border-color:var(--ga-edge)}
+.nav-item[aria-current=page]{background:var(--ga-selected);color:var(--ga-ink)}
+.corner,.staff-head{background:var(--ga-selected)}
+.feature.current{border-color:var(--ga-deep)}
+.feature.planned{background:var(--ga-soft)}
+#goldy-language-choice::backdrop{background:var(--ga-soft)}
+/* Appointment service categories, now line and errors remain unchanged. */
