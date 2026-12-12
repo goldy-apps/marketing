@@ -16,3 +16,7 @@ Goldy Magic Marketing | 20261213-0800
 - GitHub 写入权限403（Resource not accessible by integration），无法提交、同步主站和其他应用规则本或验证线上。
 
 发布交接：先核对上述基准 SHA；如 main 已前移，重新合并而非覆盖。仅将 index.html、manifest.webmanifest、marketing-v1.css、marketing-v1.js、GOLDY-APPS-COMMON-RULES.md、DEVELOPMENT-RULES.md、README.md、TEST-REPORT.txt 按相同路径合入营销仓库。保留 app-icon.jpg、goldy-header.css、goldy-header.js 和其他现有文件。执行原图/表头/语言/安装指引完整回归后发布；按通用规则把更新后的同一通用规则本同步至主站及其他五个应用规则本，非营销应用业务代码不动。不得把本包称为真实营业系统。
+
+20261213-0859 候选：共享组件独立测试见随包 TEST-REPORT.md；完整应用回归、真机、线上状态未验。
+
+发布端补测：三站完整源码（保留各自原图、原表头及安装引导），Chromium 320/375/390/430px 通过页面启动、日期周期切换、箭头、星期滚轮、现在和版面无横向溢出。记账以模拟账目验证保存、日期导航保留编辑草稿和刷新后原记录保留；生理期检查原月历和小时级说明；营销检查虚拟统计和预约入口。未连接真实账号或云端，未验真机。
