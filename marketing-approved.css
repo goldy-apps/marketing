@@ -237,3 +237,11 @@ body[data-goldy-header-app="marketing"] #goldy-coachmark #goldy-language-choice 
 body[data-goldy-header-app="marketing"] #goldy-coachmark #goldy-language-choice .mkt-field .mkt-eye-btn{border:0;background:transparent;box-shadow:none;width:24px;height:26px;min-height:0;min-width:0;padding:0;margin:0 0 0 auto;display:grid;place-items:center;flex:none}
 body[data-goldy-header-app="marketing"] #goldy-coachmark #goldy-language-choice .mkt-field .mkt-eye-btn svg{stroke:#969b97}
 body[data-goldy-header-app="marketing"] #goldy-coachmark #goldy-language-choice .mkt-field:focus-within{outline:1px solid var(--gh-ink)}
+
+body[data-marketing-palette="green"] { background: #FDFFFD; }
+body[data-goldy-header-app="marketing"][data-marketing-lang="zh"] #goldy-onboarding.goldy-header-controls .goldy-header-brand { font-weight: 700 !important; }
+body[data-goldy-header-app="marketing"] #marketing-app:has(.goldy-time) .stats { gap: 6px; }
+body[data-goldy-header-app="marketing"] #marketing-app:has(.goldy-time) .stats > .stat { min-height: 48px; padding: 6px 9px; }
+body[data-goldy-header-app="marketing"] #marketing-app:has(.goldy-time) .stat small { font-size: 11px; }
+body[data-goldy-header-app="marketing"] #marketing-app:has(.goldy-time) .stats > .stat:nth-child(n) strong { font-size: 16px; line-height: 1.2; }
+
