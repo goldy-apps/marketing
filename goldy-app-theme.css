@@ -21,9 +21,11 @@ body{background:var(--ga-page)}
 .gt-dialog{background:var(--ga-card);border-color:var(--ga-edge)}
 .gt-dialog .gt-wheel-item[aria-selected=true]{background:var(--ga-light)}
 header{background:var(--ga-soft)}
-#marketing-app .stat,#marketing-app .status-panel{background:var(--ga-gradient);box-shadow:var(--ga-glass-shadow)}
-#marketing-app .feature{background:var(--ga-card);box-shadow:var(--ga-glass-shadow)}
-#marketing-app .feature.current{background:var(--ga-selected)}
+#marketing-app .stat,#marketing-app .status-panel{background:#fff;box-shadow:none}
+#marketing-app .feature{background:#fff;box-shadow:none}
+#marketing-app .feature.current{background:#fff}
+/* .current means available, not selected. Only real selection gets emphasis. */
+#marketing-app button.feature[aria-pressed=true],#marketing-app button.feature[aria-selected=true]{background:var(--ga-selected)}
 #marketing-app .primary,#booking-dialog .primary,.nav-item[aria-current=page],.corner,.staff-head{background:var(--ga-selected);box-shadow:var(--ga-glass-shadow)}
 #marketing-nav{background:var(--ga-white)}
 #booking-dialog{background:var(--ga-card);border-color:var(--ga-edge)}
