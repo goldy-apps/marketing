@@ -1,0 +1,73 @@
+/* Marketing only. Approved 390-unit reference, fixed identity, no changes to business logic. */
+body[data-goldy-header-app="marketing"] :is(#goldy-onboarding.goldy-header-controls,#goldy-guide-header-sample){grid-template-columns:46.5px minmax(0,1fr) min(133px,35%);grid-template-rows:38px 23px;row-gap:12px;column-gap:6px;padding:8.5px 9px;min-height:90px}
+body[data-goldy-header-app="marketing"] :is(#goldy-onboarding,#goldy-guide-header-sample,#goldy-language-header-sample) .goldy-header-brand{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px!important;font-weight:700;letter-spacing:0;line-height:1.2}
+body[data-goldy-header-app="marketing"][data-marketing-lang="zh"] :is(#goldy-onboarding,#goldy-guide-header-sample,#goldy-language-header-sample) .goldy-header-brand{font-size:16px!important;font-weight:800;letter-spacing:2px;-webkit-text-stroke:.35px currentColor}
+body[data-goldy-header-app="marketing"] :is(#goldy-onboarding,#goldy-guide-header-sample,#goldy-language-header-sample) .goldy-header-icons svg{width:20px!important;height:20px!important;stroke-width:1.7}
+body[data-goldy-header-app="marketing"] :is(#goldy-onboarding,#goldy-guide-header-sample,#goldy-language-header-sample) .goldy-header-icons button{height:38px;width:32px;opacity:1}
+body[data-goldy-header-app="marketing"] #goldy-onboarding .goldy-header-icons button[aria-pressed=true]{background:var(--gh-soft);box-shadow:0 0 0 1px var(--gh-border)}
+body[data-goldy-header-app="marketing"] #goldy-onboarding .goldy-header-languages button{height:23px;font-size:11px}
+/* Approved guide: no language heading or duplicated language controls. */
+body[data-goldy-header-app="marketing"] #goldy-coachmark[data-stage="language"] #goldy-language-choice{display:flex;flex-direction:column;justify-content:flex-start;gap:8px;padding:0;min-height:0;text-align:left;overflow:visible}
+body[data-goldy-header-app="marketing"] #goldy-coachmark #goldy-language-header-sample{display:grid;grid-template-columns:46.5px minmax(0,1fr) min(133px,35%);grid-template-rows:46px 46px;column-gap:6px;row-gap:7px;padding:8px 8px 10px;min-height:0;flex:none;overflow:visible}
+body[data-goldy-header-app="marketing"] #goldy-coachmark #goldy-language-header-sample :is(.goldy-header-logo,.goldy-header-brand){grid-row:1;align-self:center}
+body[data-goldy-header-app="marketing"] #goldy-coachmark #goldy-language-header-sample .goldy-header-icons{grid-row:1}
+body[data-goldy-header-app="marketing"] #goldy-coachmark #goldy-language-header-sample .goldy-header-languages{grid-column:1 / -1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:90%;justify-self:center}
+body[data-goldy-header-app="marketing"] #goldy-coachmark #goldy-language-header-sample .goldy-header-languages button{height:46px;min-height:46px;font-size:17px;font-weight:550;border-radius:9px}
+body[data-goldy-header-app="marketing"] #goldy-coachmark #goldy-language-header-sample .goldy-header-languages button[aria-pressed=true]{background:var(--ga-mid)}
+body[data-goldy-header-app="marketing"] #goldy-coachmark #goldy-language-header-sample .goldy-header-icons button{opacity:1;pointer-events:none}
+#goldy-coachmark .mkt-custom{display:grid;gap:8px;min-width:0;color:var(--gh-ink);text-align:left}
+#goldy-coachmark .mkt-custom[hidden],#goldy-coachmark #goldy-language-header-sample[hidden]{display:none!important}
+#goldy-coachmark .mkt-custom h3{font-size:16px;font-weight:650;line-height:1.25;margin:0;color:var(--gh-ink)}
+#goldy-coachmark .mkt-theme-section{padding:6px 0 2px;border-bottom:1px solid #eee;gap:7px}
+#goldy-coachmark .mkt-theme-dots{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:nowrap}
+#goldy-coachmark .mkt-theme-dot{display:grid;place-items:center;width:30px;height:30px;min-width:0;min-height:0;flex:none;border-radius:50%;padding:3px;margin:0;border:1px solid #e5e5e5;background:#fff;box-shadow:none}
+#goldy-coachmark .mkt-theme-dot[aria-pressed=true]{border:2px solid var(--gh-ink)}
+#goldy-coachmark .mkt-theme-dot span{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;border:1px solid #0002;color:var(--gh-ink);font-size:13px;line-height:1}
+#goldy-coachmark .mkt-theme-name{text-align:center;font-size:11px;line-height:1.2;margin:0}
+#goldy-coachmark .mkt-theme-hint{display:flex;gap:4px;align-items:center;justify-content:center;font-size:10px;color:#737b77;line-height:1.2;white-space:nowrap;margin:0 0 5px}
+#goldy-coachmark .mkt-theme-hint svg{width:15px;height:15px;stroke:var(--gh-ink);fill:none}
+#goldy-coachmark .mkt-account{padding:3px 0 0;gap:7px}
+#goldy-coachmark .mkt-description{font-size:12px;color:#737b77;line-height:1.3;margin:0}
+#goldy-coachmark .mkt-account-notice{font-size:11px;line-height:1.25;color:#737b77;margin:0}
+#goldy-coachmark .mkt-field{display:flex;align-items:center;gap:7px;height:38px;padding:0 9px;border:1px solid var(--gh-border);border-radius:8px;color:#888;font-size:13px;background:#fff}
+#goldy-coachmark .mkt-field svg{width:16px;height:16px;fill:none;stroke:var(--gh-ink);stroke-width:1.6;flex:none}
+#goldy-coachmark .mkt-field svg:last-child:not(:first-child){margin-left:auto;stroke:#999}
+#goldy-coachmark .mkt-primary{width:100%;height:36px;margin:0;padding:0;border:1px solid var(--gh-border);background:var(--gh-bg);color:var(--gh-ink);border-radius:8px;font-size:14px;font-weight:600;box-shadow:none}
+#goldy-coachmark .mkt-primary:disabled{cursor:default}
+#goldy-coachmark .mkt-links{display:flex;justify-content:space-between;gap:6px;align-items:center}
+#goldy-coachmark .mkt-link{font-size:11px;line-height:1.3;background:none;border:0;box-shadow:none;padding:3px 0;color:var(--gh-ink);min-width:0;min-height:0;margin:0}
+#goldy-coachmark .mkt-skip{align-self:center;font-size:11px;color:#737b77;border:0;background:transparent;padding:5px 0;min-height:24px;box-shadow:none}
+#goldy-coachmark .mkt-skip:disabled{opacity:.5}
+#goldy-coachmark .mkt-terms{font-size:11px;color:#737b77;display:flex;gap:5px;align-items:center}
+#goldy-coachmark .mkt-terms input{margin:0}
+#goldy-coachmark .mkt-register #goldy-language-header-sample{display:none}
+#goldy-coachmark .mkt-register-header{display:grid!important;grid-template-columns:46.5px minmax(0,1fr) min(133px,35%)!important;grid-template-rows:38px 23px!important;row-gap:12px!important;min-height:90px!important}
+#goldy-coachmark .mkt-register-header .goldy-header-languages{grid-column:3!important;grid-row:2!important;width:100%!important;gap:5px!important}
+#goldy-coachmark .mkt-register-header .goldy-header-languages button{height:23px!important;min-height:23px!important;font-size:11px!important}
+#goldy-coachmark .mkt-register-header :is(.goldy-header-logo,.goldy-header-brand){grid-row:1 / 3!important}
+#goldy-coachmark #goldy-language-choice.mkt-register-mode{gap:10px}
+/* Confirmed type hierarchy on all five marketing tabs. */
+body[data-goldy-header-app="marketing"] #marketing-app .page-heading h1{font-size:18px;line-height:1.3}
+body[data-goldy-header-app="marketing"] #marketing-app h2{font-size:16px;line-height:1.3}
+body[data-goldy-header-app="marketing"] #marketing-app .demo-note{font-size:11px}
+body[data-goldy-header-app="marketing"] #marketing-app .stat{min-height:68px;padding:8px 11px;display:flex;flex-direction:column;justify-content:center;border-radius:10px;background:#fff;box-shadow:none}
+body[data-goldy-header-app="marketing"] #marketing-app .stat small{font-size:12px;line-height:1.4}
+body[data-goldy-header-app="marketing"] #marketing-app .stats > .stat strong,body[data-goldy-header-app="marketing"] #marketing-app:has(.goldy-time) .stats > .stat:nth-child(2) strong{font-size:17px;line-height:1.45;font-weight:700}
+body[data-goldy-header-app="marketing"] #goldy-release-version{position:static!important;inset:auto!important;transform:none!important;float:none!important;z-index:auto!important;pointer-events:auto!important}
+body[data-goldy-header-app="marketing"][data-marketing-palette="classic"] #goldy-onboarding::before{display:none}
+@media(max-width:350px){#goldy-coachmark .mkt-theme-dots{gap:4px}#goldy-coachmark .mkt-theme-dot{width:28px;height:28px}#goldy-coachmark .mkt-theme-hint{font-size:9px}}
+@media(max-height:610px){#goldy-coachmark .mkt-custom{gap:5px}#goldy-coachmark .mkt-field{height:34px}#goldy-coachmark .mkt-theme-section{padding:2px 0}#goldy-coachmark .mkt-account{gap:5px}#goldy-coachmark #goldy-language-header-sample{grid-template-rows:46px 38px;row-gap:4px;padding:5px 6px}#goldy-coachmark #goldy-language-header-sample .goldy-header-languages button{height:38px;min-height:38px}}
+/* Preserve the 560px locked guide; reserve footer inside it at all tested widths. */
+#goldy-coachmark #goldy-language-choice .mkt-custom{gap:5px}
+#goldy-coachmark #goldy-language-choice .mkt-theme-section{gap:5px;padding:3px 0 2px}
+#goldy-coachmark #goldy-language-choice .mkt-account{gap:5px;padding-top:2px}
+#goldy-coachmark #goldy-language-choice .mkt-field{height:34px}
+#goldy-coachmark #goldy-language-choice .mkt-skip{margin:0;padding:3px 0;height:23px;min-height:23px;line-height:1.2}
+#goldy-coachmark #goldy-language-choice .mkt-primary{height:34px}
+#goldy-coachmark #goldy-language-choice .mkt-theme-hint{margin-bottom:2px}
+body[data-goldy-header-app="marketing"] #goldy-coachmark #goldy-language-header-sample{padding:6px 8px 8px;row-gap:5px}
+/* Explicit sans-serif fallback and consistent theme tokens after original styles. */
+body[data-goldy-header-app="marketing"]{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--gh-ink:var(--ga-ink);--gh-border:var(--ga-edge);--gh-selected:var(--ga-mid);--gh-soft:var(--ga-soft);--gh-bg:var(--ga-gradient)}
+body[data-goldy-header-app="marketing"] :is(#goldy-onboarding,#goldy-guide-header-sample,#goldy-language-header-sample) .goldy-header-brand{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+#goldy-coachmark #goldy-language-choice .mkt-links .mkt-link{width:auto;display:inline-block}
+#goldy-coachmark #goldy-language-choice .mkt-primary{background:var(--gh-bg);opacity:1}
