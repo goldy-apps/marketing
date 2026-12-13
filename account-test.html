@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="base-uri 'none'; form-action 'none'; object-src 'none'"><title>金耀魔法营销 · Goldy Account 注册测试</title>
+<style>[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f1f9f4;font:16px/1.55 system-ui,sans-serif;color:#1b4834}main{margin:7vh auto 1rem;width:min(92%,410px);padding:18px 20px;background:white;border:1px solid #a7cdb5;border-radius:20px}header{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #d5e7da}img{border-radius:11px}h1{font-size:20px;margin:14px 0 8px}p,small{margin:6px 0 12px}label:not(.agree){display:block;margin:9px 0}input:not([type=checkbox]){display:block;width:100%;margin-top:4px;padding:8px 11px;min-height:44px;border:1px solid #a7cdb5;background:#fbfdfb;border-radius:9px;font:inherit}button{font:inherit;border:0;border-radius:10px;min-height:44px;padding:6px 10px;cursor:pointer;color:inherit;background:#eaf5ed}button:disabled{opacity:.6}#submit{width:100%;margin:12px 0 6px;color:#fff;background:#276147;font-weight:700}nav{display:flex;gap:5px;flex-wrap:wrap}#status{min-height:1.5em}a{color:#245e47}details{font-size:14px;margin:12px 0}</style>
+<main><header><img src="app-icon.jpg" width="46" height="46" alt=""><div><b>金耀魔法营销</b><br><small>Goldy Account · 新用户注册测试</small></div></header>
+<h1 id="title">注册账号</h1>
+<p id="intro">仅测试新账号，不储存营销业务数据，也不需要 Google 登录。</p>
+<form id="form"><label id="email-row">电子邮箱<input id="email" type="email" required autocomplete="email" maxlength="254"></label><label id="password-row">密码<input id="password" type="password" required minlength="6" autocomplete="new-password" maxlength="256"></label><label id="confirm-row">确认密码<input id="confirm" type="password" required minlength="6" autocomplete="new-password" maxlength="256"></label>
+<div id="consent-row"><details><summary>账号测试说明</summary><p>邮箱和密码直接交给 Firebase Authentication 创建或验证账号。此页不自行存储密码、不连接 Google Drive、不处理客户资料；邮箱也用于验证和重设邮件。这是测试说明，不是公开服务条款。<a href="https://firebase.google.com/support/privacy" rel="noopener" target="_blank">Firebase 隐私与安全</a></p></details><label class="agree"><input id="agree" type="checkbox" required> 我已阅读账号测试说明</label></div><button id="submit" type="submit" disabled>注册账号</button></form>
+<nav><button id="register" type="button">注册账号</button><button id="login" type="button">登录</button><button id="reset" type="button">忘记密码</button><button id="verify" type="button" hidden>我已验证</button><button id="resend" type="button" hidden>重发验证邮件</button><button id="logout" type="button" hidden>退出登录</button></nav><p id="status" role="status">正在连接 Goldy Account…</p><small><a href="./">返回营销正式版</a></small></main>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import {getAuth,setPersistence,browserSessionPersistence,inMemoryPersistence,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,reload,signOut} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+const cfg={apiKey:'AIzaSyApRDV2p1FXiQ_HjxpqFaRog2Su6ITc-lk',authDomain:'goldy-apps-account.firebaseapp.com',projectId:'goldy-apps-account',appId:'1:374148900270:web:028f906aed275d9214d43f'};
+const auth=getAuth(initializeApp(cfg,'goldy-marketing-registration-pilot'));
+const $=id=>document.getElementById(id), message=s=>{$('status').textContent=s};
+let mode='register',busy=false,ready=false,lastMail=0;
+function draw(next){
+ mode=next; const signed=mode==='signed',resetting=mode==='reset',creating=mode==='register',u=auth.currentUser;
+ $('title').textContent={register:'注册账号',login:'登录',reset:'重设密码',signed:'Goldy Account'}[mode];
+ $('form').hidden=signed;$('password-row').hidden=resetting;$('password').required=!resetting;
+ $('password').autocomplete=creating?'new-password':'current-password';
+ for(const id of ['confirm-row','consent-row'])$(id).hidden=!creating;
+ $('confirm').required=creating;$('agree').required=creating;
+ $('submit').textContent={register:'注册账号',login:'登录',reset:'发送重设邮件',signed:''}[mode];
+ $('submit').disabled=busy||!ready;
+ for(const id of ['register','login','reset'])$(id).hidden=signed||mode===id;
+ $('verify').hidden=!signed||u?.emailVerified;$('resend').hidden=$('verify').hidden;$('logout').hidden=!signed;
+ if(signed&&u)message((u.emailVerified?'邮箱已验证，已登录：':'账号已创建或登录，邮箱尚未验证：')+u.email);
+}
+for(const id of ['register','login','reset'])$(id).onclick=()=>{if(!ready||busy)return;$('password').value='';$('confirm').value='';$('agree').checked=false;message('');draw(id)};
+const errors={'auth/email-already-in-use':'这个邮箱已注册，请登录或重设密码。','auth/invalid-credential':'邮箱或密码不正确。','auth/weak-password':'密码不符合要求，请换一个。','auth/too-many-requests':'操作太频繁，请稍后再试。','auth/network-request-failed':'网络连接失败，请重试。'};
+async function run(fn){if(busy||!ready)return;busy=true;$('submit').disabled=true;try{await fn()}catch(e){message(errors[e.code]||'操作未成功'+(typeof e.code==='string'?'（'+e.code+'）':'')+'。')}finally{busy=false;$('submit').disabled=false}}
+async function mail(user){if(Date.now()-lastMail<60000){message('刚发过验证邮件，请先检查收件箱和垃圾邮件。');return}try{await sendEmailVerification(user);lastMail=Date.now();message('验证邮件已发送。打开邮件链接后，回到本页点「我已验证」。')}catch{message('账号已创建，但验证邮件没发出。可点「重发验证邮件」。')}}
+$('form').onsubmit=e=>{e.preventDefault();if(!ready||busy)return;const email=$('email').value.trim(),pass=$('password').value;if(mode==='register'&&pass!==$('confirm').value){message('两次密码不一致。');return}
+ const action=mode;$('password').value='';$('confirm').value='';run(async()=>{
+  if(action==='reset'){try{await sendPasswordResetEmail(auth,email)}catch(e){if(e.code!=='auth/user-not-found')throw e}message('如果该邮箱已注册，会收到重设密码邮件。');return}
+  if(action==='login'){await signInWithEmailAndPassword(auth,email,pass);draw('signed');return}
+  const {user}=await createUserWithEmailAndPassword(auth,email,pass);draw('signed');await mail(user);
+ });
+};
+$('verify').onclick=()=>run(async()=>{if(auth.currentUser)await reload(auth.currentUser);draw('signed');if(!auth.currentUser?.emailVerified)message('还没检测到验证。请先点邮件里的链接，再回来检查。')});
+$('resend').onclick=()=>run(()=>mail(auth.currentUser));
+$('logout').onclick=()=>run(async()=>{await signOut(auth);draw('login');message('已退出登录。')});
+try{try{await setPersistence(auth,browserSessionPersistence)}catch{await setPersistence(auth,inMemoryPersistence)}await auth.authStateReady();ready=true;message('请用一个能收邮件的新邮箱测试。');draw(auth.currentUser?'signed':'register')}catch{message('无法启动账号服务，请用 Safari 打开并刷新。')}
+</script></html>
