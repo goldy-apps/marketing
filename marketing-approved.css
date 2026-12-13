@@ -172,10 +172,7 @@ body[data-goldy-header-app="marketing"] :is(#goldy-onboarding,#goldy-guide-heade
  font-size:14px!important;font-weight:500!important;letter-spacing:0!important;line-height:1.2;text-shadow:none!important;-webkit-text-stroke:0!important;white-space:nowrap;
 }
 body[data-goldy-header-app="marketing"][data-marketing-lang="zh"] :is(#goldy-onboarding,#goldy-guide-header-sample,#goldy-language-header-sample) .goldy-header-brand{
- font-size:16px!important;font-weight:400!important;letter-spacing:0!important;color:transparent!important;position:relative;min-height:1.2em;
-}
-body[data-goldy-header-app="marketing"][data-marketing-lang="zh"] :is(#goldy-onboarding,#goldy-guide-header-sample,#goldy-language-header-sample) .goldy-header-brand::after{
- content:"";position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);width:6.8em;max-width:100%;height:1.2em;background:var(--gh-ink);-webkit-mask:url(marketing-wordmark-zh.png?v=20261213-1534) left center/contain no-repeat;mask:url(marketing-wordmark-zh.png?v=20261213-1534) left center/contain no-repeat;
+ font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px!important;font-weight:400!important;letter-spacing:0!important;color:var(--gh-ink)!important;position:relative;min-height:1.2em;
 }
 /* Compact two-row header. Left icon & wordmark span both rows; right controls are adjacent. */
 body[data-goldy-header-app="marketing"] :is(#goldy-onboarding.goldy-header-controls,#goldy-guide-header-sample,#goldy-coachmark[data-mkt-visual="register"] #goldy-language-header-sample.mkt-register-header){
