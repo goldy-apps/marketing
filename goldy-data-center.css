@@ -1,0 +1,19 @@
+/* Only the personal center; preserve original guide, auth and business pages. */
+body[data-goldy-header-app="marketing"] #goldy-coachmark[data-mkt-visual="profile"]{height:auto!important;min-height:0!important;max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto!important;overscroll-behavior:contain;background:#fff}
+body[data-goldy-header-app="marketing"] #goldy-coachmark[data-mkt-visual="profile"] #goldy-language-choice{display:block;flex:none;overflow:visible;max-height:none}
+#goldy-coachmark .gdc{display:grid;gap:12px;min-width:0;text-align:left;color:var(--ga-ink,#286745)}
+#goldy-coachmark .gdc-card{display:grid;gap:0;padding:12px;border:1px solid var(--ga-edge,#d5e8dc);border-radius:14px;background:#fff;min-width:0}
+#goldy-coachmark .gdc-card h3{font-size:16px;font-weight:650;margin:0 0 8px;color:inherit}
+#goldy-coachmark .gdc-note{font-size:12px;line-height:1.5;color:#606b65;margin:5px 0;white-space:normal}
+#goldy-coachmark .gdc-row{display:flex;align-items:center;gap:9px;min-height:56px;padding:9px 0;border-top:1px solid #edf0ed;min-width:0}
+#goldy-coachmark .gdc-row svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#goldy-coachmark .gdc-copy{flex:1;min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}
+#goldy-coachmark .gdc-copy strong{font-size:14px;font-weight:600;line-height:1.3}
+#goldy-coachmark .gdc-copy small{font-size:11px;color:#66736b;line-height:1.4}
+#goldy-coachmark .gdc-state,#goldy-coachmark .gdc-pending{font-size:11px;color:#68746c;flex:none;white-space:nowrap}
+#goldy-coachmark .gdc-switch,#goldy-coachmark .gdc-choice{display:flex;align-items:center;cursor:pointer}
+#goldy-coachmark .gdc-switch{min-width:30px;min-height:44px;justify-content:center}
+#goldy-coachmark .gdc input[type=checkbox]{width:19px;height:19px;margin:0;accent-color:var(--ga-ink,#286745);flex:none}
+#goldy-coachmark .gdc-choice{justify-content:space-between;gap:8px;min-height:42px;border-top:1px solid #edf0ed;font-size:14px}
+#goldy-coachmark .gdc-action{width:auto;min-height:36px;flex:none;padding:6px 8px;border:1px solid var(--ga-edge,#d5e8dc);border-radius:9px;color:inherit;background:var(--ga-action,#eff8f1);font-size:12px}
+#goldy-coachmark .gdc-danger{color:#b44444}
