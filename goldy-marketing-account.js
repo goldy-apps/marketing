@@ -7,6 +7,7 @@ const init=(async()=>{try{
  auth=a.getAuth(app.initializeApp(cfg,'goldy-marketing-registration-pilot'));
  try{await a.setPersistence(auth,a.browserLocalPersistence)}catch{try{await a.setPersistence(auth,a.browserSessionPersistence)}catch{await a.setPersistence(auth,a.inMemoryPersistence)}}
  await auth.authStateReady();ready=true;
+ a.onAuthStateChanged(auth,()=>window.dispatchEvent(new Event('goldy:marketing-account-state')));
  }catch{failure=true}finally{if(cached?.isConnected)render(cached,context)}})();
 const errors={
  'auth/email-already-in-use':['该邮箱已注册，请登录或重设密码。','This email is already registered. Sign in or reset your password.'],
