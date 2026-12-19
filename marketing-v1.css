@@ -42,7 +42,7 @@
 /* Pinch zoom: pan with one finger; two-finger pinch handled in JS. */
 #marketing-app .calendar-scroll{touch-action:pan-x pan-y}
 
-/* 20261220-0915: shortcut rail copied from mail/drive folder cards; green palette, fixed card size. */
+/* 20261220-1031: shortcut rail inside the Back-office view only; main booking page untouched. */
 #marketing-app .drive-shortcut-bar{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr);gap:4px;height:50px;margin:4px 0;align-items:stretch}
 #marketing-app .drive-shortcut-scroll{min-width:0;display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain}
 #marketing-app .drive-shortcut-scroll::-webkit-scrollbar{display:none}
@@ -59,6 +59,7 @@
 #marketing-app .shortcut-content{margin-top:10px}
 #marketing-app .shortcut-empty{border:1px dashed var(--edge);border-radius:12px;background:#fff;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:13px;padding:16px;text-align:center}
 #marketing-app .shortcut-empty h2{margin:0;color:var(--brand);font-size:15px}
+/* Manage panel lives in dialog#booking-dialog, outside #marketing-app: no #marketing-app prefix. */
 .shortcut-manage-note{font-size:12px;color:var(--muted);margin:0 0 10px}
 .shortcut-manage-list{display:grid;gap:7px}
 .shortcut-manage-item{display:flex;align-items:center;gap:9px;border:1px solid var(--edge);border-radius:9px;padding:10px;cursor:pointer;font-size:13px}
