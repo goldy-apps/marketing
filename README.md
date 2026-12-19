@@ -1,87 +1,17 @@
-# 金耀魔法营销 · Goldy Magic Marketing
+{"name":"main","commit":{"sha":"7916c17afce3c35e93fc9831166c604637284c4e","node_id":"C_kwDOWQRmQNoAKDc5MTZjMTdhZmNlM2MzNWU5M2ZjOTgzMTE2NmM2MDQ2MzcyODRjNGU","commit":{"author":{"name":"goldy-apps","email":"350991230+goldy-apps@users.noreply.github.com","date":"2026-12-19T00:31:55Z"},"committer":{"name":"GitHub","email":"noreply@github.com","date":"2026-12-19T00:31:55Z"},"message":"20261219-1131 发布魔法营销五大菜单\n\n20261219-1131 魔法营销五大菜单框架","tree":{"sha":"24a5e7a8c238c2d84905ac5f28997dbb06f9c616","url":"https://api.github.com/repos/goldy-apps/marketing/git/trees/24a5e7a8c238c2d84905ac5f28997dbb06f9c616"},"url":"https://api.github.com/repos/goldy-apps/marketing/git/commits/7916c17afce3c35e93fc9831166c604637284c4e","comment_count":0,"verification":{"verified":true,"reason":"valid","signature":"-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrJdB7CRC1aQ7uu5UhlAAAorUQADcT4jTeUr91Z8euA2iAF3wC\nBx96U1W8BDoAX4tj9r+0zgmK1UH+GXHM3WMuxUKgouoMyPVN6Z9v9C96Bz/9mxFZ\nLIMieTKzLXXAWDA0G/mv3rUV73CPEudS8O1OPKBRrsHRmgsOYEDffVE371reUzmL\n+Q9iEm91LakxEPrconbQVENmkZTfOFkIuhMdEYa7+TXMKJhcA2lXUaZOq/UBowvP\nCjBGJV7AGuSeJvU//PO7f/1PDkuHCQMIQODuRFvrrj/8bzeHd2hw6on4iUCOONeU\nSDtd+mtZwMnVZ8T8a24eJlDi1+tA3J+p2gK4m2kUcnOqG1VA4m7L8sBpVbgJlqxE\ndyCsgjKorxMhaOG0CbgbHLEb7u3+p8r92ZIHyymdKIrRXLtklCqC/zXmnODpEVKp\n4rIftFD7VZwmDiXGdhjchAD/FNu/zW+RLJlZ7dxFT/DYj6c00n9G4GO2z0/izaPF\nJM78BlwLRZvWBtm1/agMrWpdIrVrHdmI0DeL27TLJsI8l7qoTnO6BTZPpt3zKaMk\nW8H87H/7SeUTJaZDcep65qXvdALJ9MesYS7rrU1kkKVYdQothjxYGNrPyoOagxxe\nKuYxHLp5ULrvcXQpY72f5W0wgCHYLBIc8XdT66i91H7mupjNZZ/t6y03PlrbTRdK\nWCHTMpbTDGaoKyR3yBps\n=VY3h\n-----END PGP SIGNATURE-----\n","payload":"tree 24a5e7a8c238c2d84905ac5f28997dbb06f9c616\nparent 47dca52f2f0cd2d43e013162e1a81f00c071915f\nparent 669fa58d6157b9687b617e270c84ebe550b52f62\nauthor goldy-apps <350991230+goldy-apps@users.noreply.github.com> 1797640315 +1100\ncommitter GitHub <noreply@github.com> 1797640315 +1100\n\n20261219-1131 发布魔法营销五大菜单\n\n20261219-1131 魔法营销五大菜单框架","verified_at":"2026-12-19T00:31:56Z"}},"url":"https://api.github.com/repos/goldy-apps/marketing/commits/7916c17afce3c35e93fc9831166c604637284c4e","html_url":"https://github.com/goldy-apps/marketing/commit/7916c17afce3c35e93fc9831166c604637284c4e","comments_url":"https://api.github.com/repos/goldy-apps/marketing/commits/7916c17afce3c35e93fc9831166c604637284c4e/comments","author":{"login":"goldy-apps","id":350991230,"node_id":"U_kgDOFOuzfg","avatar_url":"https://avatars.githubusercontent.com/u/350991230?v=4","gravatar_id":"","url":"https://api.github.com/users/goldy-apps","html_url":"https://github.com/goldy-apps","followers_url":"https://api.github.com/users/goldy-apps/followers","following_url":"https://api.github.com/users/goldy-apps/following{/other_user}","gists_url":"https://api.github.com/users/goldy-apps/gists{/gist_id}","starred_url":"https://api.github.com/users/goldy-apps/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/goldy-apps/subscriptions","organizations_url":"https://api.github.com/users/goldy-apps/orgs","repos_url":"https://api.github.com/users/goldy-apps/repos","events_url":"https://api.github.com/users/goldy-apps/events{/privacy}","received_events_url":"https://api.github.com/users/goldy-apps/received_events","type":"User","user_view_type":"public","site_admin":false},"committer":{"login":"web-flow","id":19864447,"node_id":"MDQ6VXNlcjE5ODY0NDQ3","avatar_url":"https://avatars.githubusercontent.com/u/19864447?v=4","gravatar_id":"","url":"https://api.github.com/users/web-flow","html_url":"https://github.com/web-flow","followers_url":"https://api.github.com/users/web-flow/followers","following_url":"https://api.github.com/users/web-flow/following{/other_user}","gists_url":"https://api.github.com/users/web-flow/gists{/gist_id}","starred_url":"https://api.github.com/users/web-flow/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/web-flow/subscriptions","organizations_url":"https://api.github.com/users/web-flow/orgs","repos_url":"https://api.github.com/users/web-flow/repos","events_url":"https://api.github.com/users/web-flow/events{/privacy}","received_events_url":"https://api.github.com/users/web-flow/received_events","type":"User","user_view_type":"public","site_admin":false},"parents":[{"sha":"47dca52f2f0cd2d43e013162e1a81f00c071915f","url":"https://api.github.com/repos/goldy-apps/marketing/commits/47dca52f2f0cd2d43e013162e1a81f00c071915f","html_url":"https://github.com/goldy-apps/marketing/commit/47dca52f2f0cd2d43e013162e1a81f00c071915f"},{"sha":"669fa58d6157b9687b617e270c84ebe550b52f62","url":"https://api.github.com/repos/goldy-apps/marketing/commits/669fa58d6157b9687b617e270c84ebe550b52f62","html_url":"https://github.com/goldy-apps/marketing/commit/669fa58d6157b9687b617e270c84ebe550b52f62"}]},"_links":{"self":"https://api.github.com/repos/goldy-apps/marketing/branches/main","html":"https://github.com/goldy-apps/marketing/tree/main"},"protected":false,"protection":{"enabled":false,"required_status_checks":{"enforcement_level":"off","contexts":[],"checks":[]}},"protection_url":"https://api.github.com/repos/goldy-apps/marketing/branches/main/protection"}
 
-20261212-2116。通用界面预览版：原图、语言切换、使用指引及分享入口；不含业务功能、账号或云同步。真机添加到桌面未验。
+## 20261219-1319｜预约客户官网第一版框架
 
+# 20261219-1319｜魔法营销预约客户官网框架
 
-### 20261212-2201｜首次语言选择与原生安装引导
-基准 main `7354764f2a8c799f04812fc4782e14811c98a2f5`。仅修改本轮确认的通用入口、英文安装名称、相关规则与缓存；保留原业务数据、原图、账号、后端。隔离浏览器测试不等于完整网站或 iPhone/Android 真机验收。
+基准 main：7916c17afce3c35e93fc9831166c604637284c4e。
+用户明确授权先制作并上线第一版框架。
 
+- 预约页首行：预约｜客户官网展示｜后台设置；默认客户官网展示。
+- 通用时间模板位于首行下方；统计为今日预约、待确认、已完成，初始全部显示0。
+- 客户官网底部导航：首页｜预约｜活动｜发现｜我的。
+- 后台设置承载原预约设置和顾客官网管理入口；全部原功能按钮保留，官网原入口未删除。
+- 删除并停止生成虚拟预约、客户、营收、活动及“演示数据/示例顾客”提示；数据为空时统一显示0。
+- 保留 Goldy Account、公共母版、原安装身份、历史数据键及原有预约操作；本次不接通真实商家数据库、支付或短信。
 
-### 20261212-2241｜首次语言与原生安装路径专项修复
-基准 main `457040aceb6b118031ccd45fa84217f81e550833`。首次语言主动确认；旧版无确认标记须确认一次；网页复制链接与浏览器安装分离。原图、业务数据、账号、manifest 标识不动。真机未验。
-
-
-### 20261212-2341｜统一表头（手机实际安装待验）
-基准 main `7f8cb919219ede51c0be704a6ad736212ed30836`。统一两行品牌表头、原图、三图标、等宽语言按钮与两段安装引导；保留业务及原主题。四种手机宽度的本地浏览器检查通过；系统实际添加到主屏幕未验证，用户已确认这三款先发布。
-本应用尚无已接通的统一账号登录，账号图标明确禁用，不提供假登录。
-
-### 20261213-0800｜第一版商家后台演示
-基准 main `2d0305d4382d4fe28b7c3012b0314f307ec43390`。五个导航、日历优先预约界面、模拟预约新增修改取消与冲突检查、双语切换适配、默认翡翠绿主题及通用主题色优先级规则。未开通功能明确标注；不使用真实客户数据、不接入云端、付款、短信，不修改原安装图标、身份、语言存储键、通用表头脚本及引导。顾客前台生成、真实排班与资源冲突、拖拽等仍待开发。TEST-REPORT.txt 保留开发阶段测试记录；本版仅为演示，不用于真实营业。
-
-## 20261213-0859｜三应用共用时间选择组件
-基准 main `ea98e43ad76bc62578915f91bd4d07d31338e5b2`。首页按所选周期统计虚拟预约、已完成营收、新客及复约；其余功能展示明确的虚拟示例，待开发入口仍不得伪装真实业务。预约日历保留原界面与修改逻辑；演示历史只覆盖标示日期范围。 本次未修改安装图标、账号或原存储键。已通过本地整站基本检查；真机和真实账号待验，按用户授权发布。
-
-## 20261213-0926｜时间组件字号及品牌主题色
-基准 main `aaada2e5d7cbbe5bc806bc67e903b69978a3eb20`。第一行15px、第二行14px目标字号，窄屏按组件宽度适配；34px等高。全局品牌主题色 流金翡翠绿，保留原布局、语义颜色、业务、图标、账号、安装身份及记录。更新 CSS、manifest 颜色和必要缓存引用；不改业务 JS。独立组件测试及完整站点 Chromium 四档手机宽度基本回归通过。真机、真实账号与云同步未实测。
-
-## 20261213-0955｜全页面珠光主题与时间组件
-基准 main `3ab1db2c0b5593f164bf271786238d8628378f62`。现在移到首行第六项；次行仅日期、时间、星期及左右箭头。主题流金翡翠绿贯通所有业务页面；最新明确确认优先并同步规则。保留原业务、安装指引、图标、账号、存储、语义色。共享组件四档中英文布局测试通过；完整站点 Chromium 320/375/390/430px 基本回归通过；真实设备、账号同步及全部二级页面视觉未实测。
-
-
-## 20261213-1048｜通用指引、表头、版本及主导航同步候选
-基准 main `68efd0570469ddd74045db3a98acf353ee1a3f4f`。1016指引已获用户验收并批准推广；主导航复用云盘尺寸、仅图标文字选中变色。保留原业务、原图、安装身份及真实账号；本候选逐站回归和真机尚待验，不可直接视为正式上线。
-
-## 20261213-1136｜营销安装名称与白底内容卡片
-基准 main `e566378371c163545ef0f38b11374c4f9201697a`。营销专属：中英文安装名称随主动选择，保持原安装身份；首页日期下简短演示标记；普通统计、功能框纯白。通用规则辨识度优先，其他应用代码不动。真实业务尚未接入，未来数据隔离和空白启动规则已记录；完整站点移动浏览器回归通过；iPhone/Android 的系统安装窗口及既有桌面名称未实测。
-
-## 20261213-1209｜营销专项表头、指引留白、营收字号
-基准 main `0286b46bf33c5423d5a8f8b15f91f61e3d5ef5dc`。只调整已确认三项，保留原安装名、业务、白底和导航。完整站点移动浏览器 320/375/390/430 宽度中英文回归通过。iPhone/Android 原生安装未实测。
-
-
-## 20261213-1252｜营销定稿表头、主题与账号窗口
-基准 main `80baffb9ce404751172d5298aa1ae978867e5bb3`。仅营销发布，通用规则新版保存在营销仓库。账号服务尚未接通，登录与注册为明确标注且不收集凭据的界面预览；设置与主题真实保存。正式资源 Chromium 已测 320/375/390/430 × 640/844 × 中英文共16组：指引、注册预览（不可输入凭据）、原六步、主题保存、五页导航和17px统计字号。iPhone/Android 原生安装、真机视觉及真实账号服务未验。
-
-
-## 20261213-1401｜两个已确认窗口视觉校准候选
-基准 main `ce3567b344cba2822f2d8cfab6d06d05698198e3`。仅首次指引与注册窗口：按聊天确认的最终预览重建表头390单位相对比例、窗口左右留白、圆点、字号、控件及间距；去除两个窗口中文标题重描边，按视觉粗细校准。只在这两个窗口生效；原账号未接通提示保留，不采集凭据。16组隔离组件测试通过，原六步及主题设置行为回归检查通过；全站、iPhone/Safari真机及用户视觉验收仍待完成，不是已验收定稿。详见随包截图和报告。
-
-Dot 发布核对：使用正式应用原图与完整网站代码，在 Chromium 的中英文、四种手机宽度和两种高度共16组通过指引、注册界面预览、设置及基础业务导航回归。未做 iPhone 真机或用户视觉终验；账号服务仍未接通。仅按用户授权发布营销 1401，不同步为全系列通用定稿。
-
-
-## 20261213-1534｜按确认只发布界面
-本版更新营销表头、首次指引与注册预览；账号服务不开放，不发布候选包中的 Firebase 配置和账号模块，不采集凭据。仍可跳过账号继续安装指引。未做 iPhone 真机或账号服务验收。
-
-
-## 20261213-1551｜真实品牌文字专项修复候选
-基准 main `82f0ff8073004423737e459ebe76a53f2b9c3aca`；彻底移除中文图片字标，恢复真实文字；保留1534界面、账号关闭状态、引导、业务、图标及安装身份。八组隔离组件回归通过；Safari真机及完整站点待验。
-
-
-## 20261213-1936｜正式账号界面及演示标签修正候选
-基准 main `628334d250a10785b053967b1149da6a1b413773`。复用原表头与确认的登录、注册窗口，接入已有 Goldy Account Firebase 认证；经营总览取消独立演示标签，统计数值恢复原颜色、字号、字重；仅演示标签与示例辅助文字弱化，标签跟随数值，指标名称与数值增加3px间距；不接入真实业务数据。仅候选，须完整浏览器、真机及真实认证回归，且由负责人确认条款与隐私政策后再由 Dot 审核发布。
-
-
-## 20261213-2118｜首次语言锁定小气泡专项增量候选
-基准 main `cb6dcba49eebf81459b9314482ce0cd2ecc74479`（1936）。仅新增营销专属提示脚本及必要入口引用、版本号和规则/开发记录；原 goldy-header.js、账号认证、主题、业务、数据键及安装身份均不改。未选语言点击原锁定控件时显示双语小气泡；成功选择语言立即隐藏；无计时关闭。JavaScript 语法检查及 Chromium 独立仿真 DOM 的 320/375/390/430 × 640/844 × 两种语言共16组触摸测试通过：初始隐藏、空白处不触发、八种锁定控件尝试均触发但保持禁用、选择失败保留、选择成功立即隐藏并恢复原动作、选后不提示。独立测试不代表完整站点或 Safari/iPhone/Android 真机验收；容器网络受限，未运行完整站点及真实 Firebase 注册。发布前由 Dot 重新核对 main 与完整站点；仅本次四文件增量，不覆盖新基准、不上传其他应用。
-
-## 20261214-2137｜个人中心与双云备份界面先行
-基准 main b320ce905d381068de03a03037256036a0a42642。新增 goldy-data-center.js/css，营销人物入口接入个人中心，原账号流程保留。四种保存偏好及八类备份内容本机记忆，官方云/Google Drive 操作明确待开通；不触发实际云同步、删除或绑定，不修改业务、Firebase、其他应用。用户明确要求先上线界面；真实云服务、移动真机与最终视觉待验。规则随版更新。
-
-## 20261214-2144｜商家资料入口修正
-基准 c936b91f8acfbe8a471af7eee154f86e8c934d14。按用户确认将既有个人中心组件接入商家→商家资料卡片；恢复右上小人原账号入口，新增 profile=1 直达链接。仅 UI 和本机偏好，云操作待接通；不修改 Firebase 或其他业务。线上及真机待验。
-
-## 20261214-2147｜商家资料独立正常页面
-基准 4e78a9544d99090cae9f711c7c9f76e03cb56367。按用户明确要求，商家资料作为商家模块的正常二级页面渲染，保留顶部和底部导航、原主题及数据管理内容，增加返回商家入口。移除 profile 指引弹窗路由和样式；账号管理仍走既有真实账号入口，增加只读认证状态事件供页面刷新。无新增云操作、无业务数据变更。未验收不锁定通用实现。
-
-## 20261218-0053｜营销品牌图标
-按用户确认使用原始透明 PNG，同步首页表头、安装引导、浏览器及手机桌面图标。保留原主题、布局、安装标识、账号与数据；不修改共享组件或其他应用。基准 main `1373c235589f7d511d7787c1f5ed5ec51ff15c83`。
-
-
-## 20261219-1131｜五大菜单框架
-基准 main：47dca52f2f0cd2d43e013162e1a81f00c071915f。
-用户明确授权：2026-12-19 直接更新，保留原按钮/数据/母版与统一账号。
-
-- 底部顺序：预约、数据、员工、运营、官网；预约总览默认。保留原日历与全部 61 个原功能卡片（包括待开发卡片），中英文同步；商家资料移动到运营，返回路径同步。
-- 预约概览复用现有演示预约；待确认没有真实状态，显示 — / 待开发，不捏造确认数据。原日期、员工、服务、示例数据、预约新增修改取消和冲突逻辑保留；原客户/营销统计在数据页。
-- 仅修改营销自身业务 JS/CSS、入口缓存/实际 data-version、规则与开发记录。原 Logo、公共加载器/时间组件、账号、键、安装身份、历史数据、其他应用和后端不改。
-- 已通过 Node 语法检查、隔离业务逻辑测试：61 个卡片唯一完整，双语五页、默认预约、日期前后、演示新增/取消、经营时间事件、商家资料返回。正式母版引用和正式站原状态已核对。容器 Chromium 可执行文件缺失，候选四档宽度的完整浏览器视觉和真机未验证；真实营业、登录及云端业务没有新增或认证测试。上线状态以 GitHub Pages 实际访问为准。
-- 回滚基准：上述 main SHA；发生问题仅回退本增量。
+测试：Node 脚本语法检查通过；检查源代码无“演示数据 / 示例顾客”输出；GitHub Pages 发布后核对正式首页、两个预约子入口、客户导航和版本号。移动真机及真实业务写入未验，待后续真实服务接通后验收。
