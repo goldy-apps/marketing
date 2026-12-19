@@ -41,3 +41,26 @@
 #marketing-app .booking-overview .booking-add span{font-size:9px;line-height:12px;white-space:nowrap}
 /* Pinch zoom: pan with one finger; two-finger pinch handled in JS. */
 #marketing-app .calendar-scroll{touch-action:pan-x pan-y}
+
+/* 20261220-0915: shortcut rail copied from mail/drive folder cards; green palette, fixed card size. */
+#marketing-app .drive-shortcut-bar{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr);gap:4px;height:50px;margin:4px 0;align-items:stretch}
+#marketing-app .drive-shortcut-scroll{min-width:0;display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain}
+#marketing-app .drive-shortcut-scroll::-webkit-scrollbar{display:none}
+#marketing-app .drive-shortcut{position:relative;box-sizing:border-box;flex:0 0 calc((100% - 12px)/4);height:50px;min-height:0;min-width:0;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid var(--edge);border-radius:6px;background:var(--soft);color:var(--brand);box-shadow:none}
+#marketing-app .drive-shortcut-cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#marketing-app .drive-shortcut-cover svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#marketing-app .drive-shortcut-label{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:2px;box-sizing:border-box;height:15px;padding:0 2px;background:rgba(255,255,255,.5);color:var(--brand);font-size:10.5px;line-height:1;white-space:nowrap}
+#marketing-app .drive-shortcut-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+#marketing-app .drive-shortcut-count{flex:none;border-left:1px solid currentColor;padding-left:2px;font-variant-numeric:tabular-nums}
+#marketing-app .drive-shortcut-new{width:100%;flex-direction:column;font-size:10.5px;line-height:1.2}
+#marketing-app .drive-shortcut-new svg{width:23px;height:23px;margin-bottom:15px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#marketing-app .drive-shortcut-new-label{position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:center;height:15px;background:rgba(255,255,255,.5);font-size:clamp(7px,2.6vw,10.5px);white-space:nowrap}
+#marketing-app .drive-shortcut.file-folder-selected{outline:1px solid currentColor;outline-offset:-2px}
+#marketing-app .shortcut-content{margin-top:10px}
+#marketing-app .shortcut-empty{border:1px dashed var(--edge);border-radius:12px;background:#fff;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:13px;padding:16px;text-align:center}
+#marketing-app .shortcut-empty h2{margin:0;color:var(--brand);font-size:15px}
+#marketing-app .shortcut-manage-note{font-size:12px;color:var(--muted);margin:0 0 10px}
+#marketing-app .shortcut-manage-list{display:grid;gap:7px}
+#marketing-app .shortcut-manage-item{display:flex;align-items:center;gap:9px;border:1px solid var(--edge);border-radius:9px;padding:10px;cursor:pointer;font-size:13px}
+#marketing-app .shortcut-manage-item svg{width:20px;height:20px;stroke:var(--brand);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#marketing-app .shortcut-manage-item input{width:16px;height:16px;flex:none}
