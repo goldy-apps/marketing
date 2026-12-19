@@ -14,7 +14,7 @@
 /* 2026-12-19 employee appointment framework */
 .employee-switcher{display:flex;gap:4px;margin:12px 0 8px}.employee-switcher button{flex:1;padding:7px 9px;font-size:13px;white-space:nowrap}.employee-switcher button[aria-pressed="true"]{background:var(--ga-selected,var(--soft));color:var(--brand);font-weight:700;border-color:var(--brand)}.booking-overview{grid-template-columns:repeat(5,minmax(0,1fr))}.employee-permissions{margin-top:12px;border:1px solid var(--edge);border-radius:12px;background:#fff;padding:12px}.employee-permissions h2{margin:0 0 5px}.employee-permissions-note{font-size:12px;color:var(--muted);margin-bottom:10px}.permission-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.permission-card{border:1px solid var(--edge);border-radius:9px;padding:10px;display:flex;justify-content:space-between;gap:8px;align-items:center}.permission-card small{color:var(--muted)}
 /* 20261219-2131: approved compact booking preview. Five-minute slots, 09:00–18:00. */
-#marketing-app .employee-switcher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0 0 4px}
+#marketing-app .employee-switcher{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 0 4px}
 #marketing-app .employee-switcher button{box-sizing:border-box;height:28px;min-height:28px;padding:0 2px;border-radius:4px;font-size:11px;line-height:1.1}
 #marketing-app .booking-overview{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:4px 0}
 #marketing-app .booking-overview .stat{box-sizing:border-box;height:28px;min-width:0;min-height:0;padding:1px 0;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
@@ -23,10 +23,21 @@
 #marketing-app .booking-overview .stat strong{font-size:10px;line-height:12px;font-weight:600}
 #marketing-app .calendar-grid{grid-template-columns:52px repeat(4,minmax(72px,1fr));min-width:340px;grid-template-rows:25px auto}
 #marketing-app .calendar-grid .corner,#marketing-app .calendar-grid .staff-head{font-size:10px;font-weight:600}
-#marketing-app .time-axis,#marketing-app .staff-col{height:2398px}
+#marketing-app .time-axis,#marketing-app .staff-col{height:var(--grid-h,2398px)}
 #marketing-app .time-axis{background:#edf4ef}
-#marketing-app .time-label{left:0;right:0;text-align:center;font-size:10px;line-height:22px;height:22px;color:var(--brand);background:#edf4ef}
+#marketing-app .time-label{left:0;right:0;text-align:center;font-size:10px;line-height:var(--slot-h,22px);height:var(--slot-h,22px);color:var(--brand);background:#edf4ef}
 #marketing-app .time-label:nth-child(12n + 1){background:#dcefe1;font-weight:700}
-#marketing-app .staff-col{background:repeating-linear-gradient(to bottom,transparent 0,transparent 21px,#e8eeea 21px,#e8eeea 22px)}
-#marketing-app .slot{height:22px}
+#marketing-app .staff-col{background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--slot-h,22px) - 1px),#e8eeea calc(var(--slot-h,22px) - 1px),#e8eeea var(--slot-h,22px))}
+#marketing-app .slot{height:var(--slot-h,22px)}
 #marketing-app .employee-permissions{margin-top:4px}
+
+/* 20261220-0852: time component buttons locked to 28px; heights/palette otherwise unchanged. */
+#marketing-app .goldy-time .gt-modes button,
+#marketing-app .goldy-time .gt-fields button,
+#marketing-app .goldy-time .gt-fields button.gt-time{height:28px;min-height:28px}
+/* Sixth overview cell: add-booking button, same card geometry as the row. */
+#marketing-app .booking-overview .booking-add{flex-direction:row;gap:2px;color:var(--ink)}
+#marketing-app .booking-overview .booking-add svg{width:12px;height:12px;stroke-width:1.8;stroke:currentColor;fill:none;flex:none}
+#marketing-app .booking-overview .booking-add span{font-size:9px;line-height:12px;white-space:nowrap}
+/* Pinch zoom: pan with one finger; two-finger pinch handled in JS. */
+#marketing-app .calendar-scroll{touch-action:pan-x pan-y}
