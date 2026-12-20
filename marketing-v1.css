@@ -39,8 +39,12 @@
 #marketing-app .booking-overview .booking-add{flex-direction:row;gap:2px;color:var(--ink)}
 #marketing-app .booking-overview .booking-add svg{width:12px;height:12px;stroke-width:1.8;stroke:currentColor;fill:none;flex:none}
 #marketing-app .booking-overview .booking-add span{font-size:9px;line-height:12px;white-space:nowrap}
-/* Pinch zoom: pan with one finger; two-finger pinch handled in JS. */
-#marketing-app .calendar-scroll{touch-action:pan-x pan-y}
+/* 20261220-1206: pinch scales the whole calendar group (top bar, time bar, heads, grid) via transform; outer viewport pans. */
+#marketing-app .zoom-viewport{overflow:auto;touch-action:pan-x pan-y;position:relative;max-height:calc(100dvh - 200px);overscroll-behavior:contain;scrollbar-width:none}
+#marketing-app .zoom-viewport::-webkit-scrollbar{display:none}
+#marketing-app .zoom-stage{position:relative;transform-origin:0 0}
+#marketing-app .zoom-content{transform-origin:0 0;width:max-content;min-width:100%}
+#marketing-app .calendar-scroll{overflow:visible;max-height:none;min-height:0}
 
 /* 20261220-1031: shortcut rail inside the Back-office view only; main booking page untouched. */
 #marketing-app .drive-shortcut-bar{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr);gap:4px;height:50px;margin:4px 0;align-items:stretch}

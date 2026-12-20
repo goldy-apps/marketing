@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),app=$('marketing-app'),nav=$('marketing-
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icons={home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',booking:'M4 5h16v16H4z M8 3v5 M16 3v5 M4 10h16',clients:'M16 21v-2a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v2 M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M17 14a5 5 0 0 1 4 5v2 M16 3a4 4 0 0 1 0 8',marketing:'M3 9h5l12-5v16L8 15H3z M7 15l2 6h3l-2-5',business:'M3 9l2-5h14l2 5 M3 9v3a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9 M5 15v6h14v-6 M9 21v-5h6v5',chart:'M3 3v18h18 M7 17v-5 M12 17V8 M17 17V4',settings:'M4 6h16 M4 12h16 M4 18h16 M8 4v4 M15 10v4 M10 16v4',globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M3 12h18 M12 3c-6 5-6 13 0 18 M12 3c6 5 6 13 0 18',wallet:'M3 6h18v15H3z M3 6l13-3v3 M16 12h5v5h-5z',plus:'M12 5v14 M5 12h14',check:'M4 12l5 5L20 6',star:'m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',note:'M5 3h14v18H5z M8 7h8 M8 11h8 M8 15h6'};
 const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[k]||icons.note}"/></svg>`;
-let lang='zh',tab=0,profileOpen=false,bookingMode='client',clientNav='home',employeeMode='reception',selectedDate=dateKey(new Date()),scrollTop=0,scrollLeft=0,calScale=1,activeShortcut='all',rosterMode='week';const SLOT_H=22,MIN_SCALE=1,MAX_SCALE=1.8;const T=(zh,en)=>lang==='zh'?zh:en;
+let lang='zh',tab=0,profileOpen=false,bookingMode='client',clientNav='home',employeeMode='reception',selectedDate=dateKey(new Date()),scrollTop=0,scrollLeft=0,calScale=1,activeShortcut='all',rosterMode='week';const SLOT_H=22,MIN_SCALE=1,MAX_SCALE=2.5;const T=(zh,en)=>lang==='zh'?zh:en;
 function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function offsetDate(s,n){const [y,m,d]=s.split('-').map(Number);return dateKey(new Date(y,m-1,d+n,12));}
 const tabs=[['预约','Booking','booking'],['数据','Data','chart'],['员工','Staff','clients'],['运营','Operations','marketing'],['官网','Website','globe']];
@@ -129,32 +129,31 @@ function rosterCustom(){
     <p class="roster-desc">${T('自定义排班只针对自己选定的日期生效，不会永久重复。','Custom shifts apply only to the selected dates and do not repeat permanently.')}</p>
   </div>`;
 }
-function calendar(){const current=now(),minutes=(current.getHours()-9)*60+current.getMinutes();const slotH=SLOT_H*calScale,k=slotH/5;let html=`${employeeSwitcher()}${GoldyTime.markup({value:homeTime,period:homeMode,lang,theme:'green'})}${bookingOverview()}<div class="calendar-scroll" tabindex="0" aria-label="${T('预约日历，可横向和纵向滚动','Booking calendar, scroll horizontally and vertically')}"><div class="calendar-grid" style="--slot-h:${slotH}px;--grid-h:${109*slotH}px"><div class="corner">${T('时间','Time')}</div>${staff.map(s=>`<div class="staff-head">${T(...s)}</div>`).join('')}<div class="time-axis">${Array.from({length:109},(_,i)=>`<span class="time-label" style="top:${i*slotH}px">${clock(i*5)}</span>`).join('')}</div>`;
-for(let c=0;c<staff.length;c++){html+=`<div class="staff-col">${Array.from({length:108},(_,i)=>`<button class="slot" type="button" style="top:${i*slotH}px;height:${slotH}px" data-slot="${c}:${i*5}" aria-label="${T(...staff[c])} ${clock(i*5)} ${T('新增预约','New booking')}"></button>`).join('')}${Array.from({length:10},(_,i)=>`<div class="hour-line" style="top:${i*12*slotH}px"></div>`).join('')}`;for(const b of bookings.filter(b=>b.date===selectedDate&&b.staff===c)){html+=`<button type="button" class="booking" data-booking="${b.id}" data-type="${b.type}" data-start="${b.start}" data-end="${b.end}" style="top:${b.start*k+1}px;height:${(b.end-b.start)*k-2}px"><span>${clock(b.start)}–${clock(b.end)}</span><strong>${guest(b.guest)}</strong><span>${T(...services[b.type])}</span><span>${b.end-b.start}${T('分钟',' min')}</span></button>`;}if(selectedDate===dateKey(current)&&minutes>=0&&minutes<600)html+=`<div class="now-line" data-minutes="${minutes}" style="top:${minutes*k}px"></div>`;html+='</div>';}html+=`</div></div><div class="legend">${services.map((s,i)=>`<span><i style="background:${colors[i]}"></i>${T(...s)}</span>`).join('')}</div>`;app.innerHTML=employeeMode==='permissions'?employeeSwitcher()+adminShortcutPanel():html;const sc=app.querySelector('.calendar-scroll');if(sc){sc.scrollTop=scrollTop;sc.scrollLeft=scrollLeft;bindPinch(sc);}}
+function calendar(){const current=now(),minutes=(current.getHours()-9)*60+current.getMinutes();const slotH=SLOT_H,k=slotH/5;let html=`<div class="zoom-viewport" tabindex="0" aria-label="${T('预约日历，双指捏合缩放整组，可平移查看','Booking calendar, pinch to scale the whole group, pan to explore')}"><div class="zoom-stage"><div class="zoom-content">${employeeSwitcher()}${GoldyTime.markup({value:homeTime,period:homeMode,lang,theme:'green'})}${bookingOverview()}<div class="calendar-scroll" tabindex="0"><div class="calendar-grid" style="--slot-h:${slotH}px;--grid-h:${109*slotH}px"><div class="corner">${T('时间','Time')}</div>${staff.map(s=>`<div class="staff-head">${T(...s)}</div>`).join('')}<div class="time-axis">${Array.from({length:109},(_,i)=>`<span class="time-label" style="top:${i*slotH}px">${clock(i*5)}</span>`).join('')}</div>`;
+for(let c=0;c<staff.length;c++){html+=`<div class="staff-col">${Array.from({length:108},(_,i)=>`<button class="slot" type="button" style="top:${i*slotH}px;height:${slotH}px" data-slot="${c}:${i*5}" aria-label="${T(...staff[c])} ${clock(i*5)} ${T('新增预约','New booking')}"></button>`).join('')}${Array.from({length:10},(_,i)=>`<div class="hour-line" style="top:${i*12*slotH}px"></div>`).join('')}`;for(const b of bookings.filter(b=>b.date===selectedDate&&b.staff===c)){html+=`<button type="button" class="booking" data-booking="${b.id}" data-type="${b.type}" data-start="${b.start}" data-end="${b.end}" style="top:${b.start*k+1}px;height:${(b.end-b.start)*k-2}px"><span>${clock(b.start)}–${clock(b.end)}</span><strong>${guest(b.guest)}</strong><span>${T(...services[b.type])}</span><span>${b.end-b.start}${T('分钟',' min')}</span></button>`;}if(selectedDate===dateKey(current)&&minutes>=0&&minutes<600)html+=`<div class="now-line" data-minutes="${minutes}" style="top:${minutes*k}px"></div>`;html+='</div>';}html+=`</div></div></div></div></div><div class="legend">${services.map((s,i)=>`<span><i style="background:${colors[i]}"></i>${T(...s)}</span>`).join('')}</div>`;app.innerHTML=employeeMode==='permissions'?employeeSwitcher()+adminShortcutPanel():html;const vp=app.querySelector('.zoom-viewport');if(vp){vp.scrollTop=scrollTop;vp.scrollLeft=scrollLeft;bindPinch(vp);}}
 function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
-function applyPinchGeometry(sc){
-  const slotH=SLOT_H*calScale,k=slotH/5,grid=sc.querySelector('.calendar-grid');
-  if(grid){grid.style.setProperty('--slot-h',slotH+'px');grid.style.setProperty('--grid-h',109*slotH+'px')}
-  sc.querySelectorAll('.time-label').forEach((el,i)=>{el.style.top=(i*slotH)+'px'});
-  sc.querySelectorAll('.slot').forEach(el=>{const [,m]=el.dataset.slot.split(':').map(Number);el.style.top=(m/5*slotH)+'px';el.style.height=slotH+'px'});
-  sc.querySelectorAll('.hour-line').forEach((el,i)=>{el.style.top=(i*12*slotH)+'px'});
-  sc.querySelectorAll('.booking').forEach(el=>{const s=+el.dataset.start,e=+el.dataset.end;el.style.top=(s*k+1)+'px';el.style.height=((e-s)*k-2)+'px'});
-  sc.querySelectorAll('.now-line').forEach(el=>{el.style.top=(+el.dataset.minutes*k)+'px'});
-  sc.querySelectorAll('.staff-col,.time-axis').forEach(el=>{el.style.height=(109*slotH)+'px'});
+function applyZoom(vp){
+  const content=vp.querySelector('.zoom-content'),stage=vp.querySelector('.zoom-stage');
+  if(!content||!stage)return;
+  if(!content.dataset.baseW){content.dataset.baseW=content.offsetWidth;content.dataset.baseH=content.offsetHeight}
+  const w=+content.dataset.baseW,h=+content.dataset.baseH;
+  content.style.transform=`scale(${calScale})`;
+  stage.style.width=(w*calScale)+'px';stage.style.height=(h*calScale)+'px';
 }
-function bindPinch(sc){
+function bindPinch(vp){
   let d0=0,s0=1;
   const dist=t=>{const a=t.touches[0],b=t.touches[1];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)};
-  sc.addEventListener('touchstart',e=>{if(e.touches.length===2){d0=dist(e);s0=calScale}},{passive:true});
-  sc.addEventListener('touchmove',e=>{
+  applyZoom(vp);
+  vp.addEventListener('touchstart',e=>{if(e.touches.length===2){d0=dist(e);s0=calScale}},{passive:true});
+  vp.addEventListener('touchmove',e=>{
     if(e.touches.length===2){
       e.preventDefault();
       const s=clamp(s0*dist(e)/d0,MIN_SCALE,MAX_SCALE);
-      if(s!==calScale){calScale=s;applyPinchGeometry(sc)}
+      if(s!==calScale){calScale=s;applyZoom(vp)}
     }
   },{passive:false});
-  sc.addEventListener('touchend',()=>{d0=0});
-  sc.addEventListener('dblclick',()=>{if(calScale!==1){calScale=1;calendar()}});
+  vp.addEventListener('touchend',()=>{d0=0});
+  vp.addEventListener('dblclick',()=>{if(calScale!==1){calScale=1;calendar()}});
 }
 function go(i){profileOpen=false;bookingMode='client';employeeMode='reception';activeShortcut='all';rosterMode='week';tab=i;render();window.scrollTo(0,0)}
 function openBusinessProfile(){tab=3;profileOpen=true;render();window.scrollTo(0,0)}
