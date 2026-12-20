@@ -23,9 +23,10 @@
 #marketing-app .booking-overview .stat small{font-size:9px;line-height:12px;white-space:nowrap;overflow:visible;overflow-wrap:normal}
 #marketing-app .booking-overview .demo-value-row{line-height:12px;min-height:0;margin:0;display:flex;justify-content:center;gap:0}
 #marketing-app .booking-overview .stat strong{font-size:10px;line-height:12px;font-weight:600}
-#marketing-app .calendar-grid{grid-template-columns:52px repeat(4,minmax(72px,1fr));min-width:340px;grid-template-rows:25px auto}
+#marketing-app .calendar-grid{grid-template-columns:52px repeat(4,minmax(var(--staff-col-w,72px),1fr));min-width:340px;grid-template-rows:25px auto}
 #marketing-app .calendar-grid .corner,#marketing-app .calendar-grid .staff-head{font-size:10px;font-weight:600}
 #marketing-app .time-axis,#marketing-app .staff-col{height:var(--grid-h,2398px)}
+#marketing-app .calendar-grid .corner,#marketing-app .time-axis{width:52px;min-width:52px;max-width:52px}
 #marketing-app .time-axis{background:#edf4ef}
 #marketing-app .time-label{left:0;right:0;text-align:center;font-size:10px;line-height:var(--slot-h,22px);height:var(--slot-h,22px);color:var(--brand);background:#edf4ef}
 #marketing-app .time-label:nth-child(12n + 1){background:#dcefe1;font-weight:700}
@@ -41,12 +42,9 @@
 #marketing-app .booking-overview .booking-add{flex-direction:row;gap:2px;color:var(--ink)}
 #marketing-app .booking-overview .booking-add svg{width:12px;height:12px;stroke-width:1.8;stroke:currentColor;fill:none;flex:none}
 #marketing-app .booking-overview .booking-add span{font-size:9px;line-height:12px;white-space:nowrap}
-/* 20261220-1409: pinch scales only the schedule table (.calendar-scroll/.calendar-grid); employee bar, time bar, and overview stay fixed. */
-#marketing-app .zoom-viewport{overflow:auto;touch-action:pan-x pan-y;position:relative;max-height:max(220px,calc(100dvh - 300px));overscroll-behavior:contain;scrollbar-width:none}
+/* 20261220-1427: pinch scales staff column width and row height via CSS vars; sticky left time axis stays fixed at 52px wide. */
+#marketing-app .zoom-viewport{overflow:auto;touch-action:pan-x pan-y;position:relative;max-height:max(220px,calc(100dvh - 300px));border:1px solid var(--edge);border-radius:9px;background:#fff;overscroll-behavior:contain;scrollbar-width:none}
 #marketing-app .zoom-viewport::-webkit-scrollbar{display:none}
-#marketing-app .zoom-stage{position:relative;transform-origin:0 0}
-#marketing-app .zoom-content{transform-origin:0 0;width:max-content;min-width:100%}
-#marketing-app .calendar-scroll{overflow:visible;max-height:none;min-height:0}
 
 /* 20261220-1416: shortcut rail scaled to 70% height (35px), fixed All (left) and Add (right), middle scrolls with MRU order. */
 #marketing-app .drive-shortcut-bar{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:4px;height:35px;margin:4px 0;align-items:stretch}
