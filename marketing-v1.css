@@ -65,3 +65,56 @@
 .shortcut-manage-item{display:flex;align-items:center;gap:9px;border:1px solid var(--edge);border-radius:9px;padding:10px;cursor:pointer;font-size:13px}
 .shortcut-manage-item svg{width:20px;height:20px;stroke:var(--brand);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .shortcut-manage-item input{width:16px;height:16px;flex:none}
+
+/* 20261220-1040: roster panel (排班) inside Back-office view. */
+#marketing-app .roster-panel{margin-top:8px}
+#marketing-app .roster-modes{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 8px}
+#marketing-app .roster-modes button{flex:1;padding:7px 4px;font-size:12px;white-space:nowrap}
+#marketing-app .roster-modes button[aria-pressed="true"]{background:var(--soft);color:var(--brand);font-weight:700;border-color:var(--brand)}
+#marketing-app .roster-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+#marketing-app .roster-nav button{min-height:28px;padding:4px 9px;font-size:12px}
+#marketing-app .roster-range{flex:1;min-width:120px;font-weight:600;font-size:13px;text-align:center}
+#marketing-app .roster-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
+#marketing-app .roster-stat{background:#fff;border:1px solid var(--edge);border-radius:10px;padding:9px 6px;text-align:center}
+#marketing-app .roster-stat strong{font-size:16px;color:var(--brand);display:block}
+#marketing-app .roster-stat small{font-size:10px;color:var(--muted)}
+#marketing-app .roster-table-scroll{overflow-x:auto;overflow-y:hidden;border:1px solid var(--edge);border-radius:9px;background:#fff;touch-action:pan-x;overscroll-behavior-x:contain}
+#marketing-app .roster-table{border-collapse:separate;border-spacing:0;min-width:560px;width:100%}
+#marketing-app .roster-table th,#marketing-app .roster-table td{border-right:1px solid #e3ebe5;border-bottom:1px solid #e3ebe5;font-size:11px}
+#marketing-app .roster-name-head{position:sticky;left:0;z-index:2;background:linear-gradient(135deg,#d4f0d7,#f3fff2);color:var(--brand);font-weight:650;padding:6px 8px;display:flex;align-items:center;justify-content:space-between;gap:4px}
+#marketing-app .roster-name-head button{border:0;background:none;color:var(--brand);font-size:16px;padding:0 2px;line-height:1}
+#marketing-app .roster-col-head{background:linear-gradient(135deg,#d4f0d7,#f3fff2);color:var(--brand);padding:6px 4px;text-align:center}
+#marketing-app .roster-col-head .roster-date{display:block;font-size:9px;color:var(--muted)}
+#marketing-app .roster-name{position:sticky;left:0;z-index:1;background:#fff}
+#marketing-app .roster-name-input{width:100%;border:0;background:transparent;padding:8px 8px;font-size:11px;color:var(--ink);min-width:0}
+#marketing-app .roster-name-input:focus{outline:1px solid var(--brand);outline-offset:-1px}
+#marketing-app .roster-cell{min-height:46px;padding:5px 6px;text-align:center;vertical-align:middle}
+#marketing-app .roster-cell.roster-work{background:#d1ebdb}
+#marketing-app .roster-cell.roster-work span{display:block;line-height:1.25}
+#marketing-app .roster-cell.roster-rest{background:#eef0ee;color:var(--muted)}
+#marketing-app .roster-cell.roster-leave{background:#f6e4ba}
+#marketing-app .roster-cell.roster-none{color:var(--muted);font-size:15px}
+#marketing-app .roster-legend{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:11px;color:var(--muted)}
+#marketing-app .roster-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:3px}
+#marketing-app .lg-work{background:#d1ebdb}#marketing-app .lg-rest{background:#eef0ee}#marketing-app .lg-leave{background:#f6e4ba}#marketing-app .lg-none{background:#fff;border:1px solid var(--edge)}
+#marketing-app .roster-actions{display:flex;gap:7px;justify-content:flex-end;margin-top:8px}
+#marketing-app .roster-actions button{padding:8px 14px;font-size:12px}
+#marketing-app .roster-card{border:1px solid var(--edge);border-radius:12px;background:#fff;padding:12px;display:grid;gap:9px}
+#marketing-app .roster-card h3{font-size:14px;color:var(--brand);margin:0}
+#marketing-app .roster-field{display:grid;gap:3px;font-size:12px}
+#marketing-app .roster-field input,#marketing-app .roster-field select{width:100%;min-width:0;border:1px solid var(--edge);border-radius:7px;padding:8px;background:#fff;font-size:14px}
+#marketing-app .roster-field-label{font-size:12px;color:var(--muted);margin:0}
+#marketing-app .roster-time-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#marketing-app .roster-day-group{display:flex;gap:4px;flex-wrap:wrap}
+#marketing-app .roster-day-group button{flex:1;min-width:44px;padding:7px 2px;font-size:12px;border:1px solid var(--edge);background:#fff;border-radius:7px}
+#marketing-app .roster-day-group button.on{background:var(--soft);color:var(--brand);border-color:var(--brand);font-weight:700}
+#marketing-app .roster-cycle-group{display:grid;gap:7px}
+#marketing-app .roster-radio{display:flex;align-items:center;gap:7px;font-size:12px}
+#marketing-app .roster-radio input{width:16px;height:16px}
+#marketing-app .roster-hint{font-size:12px;color:var(--brand);margin:0}
+#marketing-app .roster-desc{font-size:12px;color:var(--muted);margin:0}
+/* Front-office portal: empty horizontal card row, appearance only, no time/label. */
+#marketing-app .portal-card-scroll{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px 10px 2px;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain}
+#marketing-app .portal-card-scroll::-webkit-scrollbar{display:none}
+#marketing-app .portal-card{flex:0 0 calc((100% - 18px)/3);height:56px;border:1px solid var(--edge);border-radius:6px;background:var(--soft);padding:0;min-width:0}
+

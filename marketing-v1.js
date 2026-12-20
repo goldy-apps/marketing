@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),app=$('marketing-app'),nav=$('marketing-
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icons={home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',booking:'M4 5h16v16H4z M8 3v5 M16 3v5 M4 10h16',clients:'M16 21v-2a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v2 M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M17 14a5 5 0 0 1 4 5v2 M16 3a4 4 0 0 1 0 8',marketing:'M3 9h5l12-5v16L8 15H3z M7 15l2 6h3l-2-5',business:'M3 9l2-5h14l2 5 M3 9v3a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9 M5 15v6h14v-6 M9 21v-5h6v5',chart:'M3 3v18h18 M7 17v-5 M12 17V8 M17 17V4',settings:'M4 6h16 M4 12h16 M4 18h16 M8 4v4 M15 10v4 M10 16v4',globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M3 12h18 M12 3c-6 5-6 13 0 18 M12 3c6 5 6 13 0 18',wallet:'M3 6h18v15H3z M3 6l13-3v3 M16 12h5v5h-5z',plus:'M12 5v14 M5 12h14',check:'M4 12l5 5L20 6',star:'m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',note:'M5 3h14v18H5z M8 7h8 M8 11h8 M8 15h6'};
 const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[k]||icons.note}"/></svg>`;
-let lang='zh',tab=0,profileOpen=false,bookingMode='client',clientNav='home',employeeMode='reception',selectedDate=dateKey(new Date()),scrollTop=0,scrollLeft=0,calScale=1,activeShortcut='all';const SLOT_H=22,MIN_SCALE=1,MAX_SCALE=1.8;const T=(zh,en)=>lang==='zh'?zh:en;
+let lang='zh',tab=0,profileOpen=false,bookingMode='client',clientNav='home',employeeMode='reception',selectedDate=dateKey(new Date()),scrollTop=0,scrollLeft=0,calScale=1,activeShortcut='all',rosterMode='week';const SLOT_H=22,MIN_SCALE=1,MAX_SCALE=1.8;const T=(zh,en)=>lang==='zh'?zh:en;
 function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function offsetDate(s,n){const [y,m,d]=s.split('-').map(Number);return dateKey(new Date(y,m-1,d+n,12));}
 const tabs=[['预约','Booking','booking'],['数据','Data','chart'],['员工','Staff','clients'],['运营','Operations','marketing'],['官网','Website','globe']];
@@ -15,7 +15,18 @@ const groups={
 4:[["顾客前台管理","Customer portal",[['顾客页面','Customer portal','globe'],['页面编辑','Page editor','note'],['品牌设计','Brand design','star'],['前台预览','Portal preview','globe'],['网站发布','Website publishing','globe'],['预约二维码','Booking QR code','booking'],['前台功能设置','Portal settings','settings']]]]
 };
 const staff=[['员工一','Staff 1'],['员工二','Staff 2'],['员工三','Staff 3'],['员工四','Staff 4']];const services=[['专业护理','Specialist care'],['舒缓护理','Relaxation care'],['深层护理','Deep care'],['其他服务','Other service']];const colors=['#c6e5f7','#d1ebdb','#f3cee0','#f6e4ba'];
-const shortcutPool=[['new','新增预约','New booking','plus'],['checkin','顾客签到','Check-in','check'],['wallet','快捷收款','Quick payment','wallet'],['upcoming','即将开始的预约','Upcoming bookings','booking'],['pending','待处理事项','Pending tasks','note'],['rules','预约规则','Booking rules','settings'],['resource','资源安排','Resource scheduling','booking']];
+const shortcutPool=[['new','新增预约','New booking','plus'],['checkin','顾客签到','Check-in','check'],['wallet','快捷收款','Quick payment','wallet'],['upcoming','即将开始的预约','Upcoming bookings','booking'],['pending','待处理事项','Pending tasks','note'],['rules','预约规则','Booking rules','settings'],['resource','资源安排','Resource scheduling','booking'],['roster','排班','Roster','booking']];
+const rosterDays=[['周一','Mon','21'],['周二','Tue','22'],['周三','Wed','23'],['周四','Thu','24'],['周五','Fri','25'],['周六','Sat','26'],['周日','Sun','27']];
+const rosterCycle=[['每周重复','Repeat weekly'],['每两周重复','Repeat biweekly']];
+let rosterStaff=[['员工一','Staff 1'],['员工二','Staff 2'],['员工三','Staff 3'],['员工四','Staff 4'],['前台','Reception']];
+// 示例格子：work 带时段；rest 休息；leave 请假；none 未排班
+const rosterGrid=[
+ [['work','09:00','17:00'],['work','09:00','17:00'],['work','09:00','17:00'],['work','09:00','17:00'],['rest'],['none'],['none']],
+ [['work','11:00','19:00'],['work','11:00','19:00'],['work','11:00','19:00'],['rest'],['work','11:00','19:00'],['none'],['none']],
+ [['work','09:00','17:00'],['work','09:00','17:00'],['rest'],['leave'],['work','09:00','17:00'],['none'],['none']],
+ [['work','09:00','17:00'],['rest'],['work','09:00','17:00'],['work','09:00','17:00'],['work','09:00','17:00'],['none'],['none']],
+ [['rest'],['work','09:00','17:00'],['work','09:00','17:00'],['work','09:00','17:00'],['work','09:00','17:00'],['none'],['none']]
+];
 let shownShortcuts=[];try{shownShortcuts=JSON.parse(localStorage.getItem('goldy.marketing.shortcuts.v1'))}catch{}
 if(!Array.isArray(shownShortcuts)||!shownShortcuts.length)shownShortcuts=shortcutPool.map(x=>x[0]);
 const folderGlyph='<svg class="drive-shortcut-folder" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5h7l3 3h8v12H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
@@ -33,7 +44,7 @@ function renderGroups(page){let html='';for(const [zh,en,items] of groups[page])
 function render(){document.documentElement.lang=lang==='zh'?'zh-Hans':'en';nav.setAttribute('aria-label',T('商家后台','Business admin'));nav.innerHTML=tabs.map((x,i)=>`<button type="button" class="nav-item" data-tab="${i}" ${i===tab?'aria-current="page"':''}>${icon(x[2])}<span>${T(x[0],x[1])}</span></button>`).join('');if(tab===3&&profileOpen){renderBusinessProfile();return}if(tab===0){calendar();return;}if(tab===4){websitePage();return;}const titles=[[],['数据总览','Data overview'],['员工管理','Staff management'],['运营管理','Operations management'],['官网','Website']];let html=`<div class="page-heading"><h1>${T(...titles[tab])}</h1></div>`;
 if(tab===1)html=demoOverview(html)+demoClients()+demoMarketing();app.innerHTML=html+renderGroups(tab);}
 function bookingOverview(){return `<div class="stats booking-overview">${stat('今日预约','Today’s bookings',0)}${stat('待确认','Pending confirmation',0)}${stat('未完成','Incomplete',0)}${stat('已完成','Completed',0)}${stat('已取消','Cancelled',0)}<button type="button" class="stat booking-add" data-action="new" aria-label="${T('新增预约','New booking')}">${icon('plus')}<span>${T('新增','Add')}</span></button></div>`}
-function customerPortal(){const items=[['home','首页','Home'],['booking','预约','Booking'],['gift','活动','Campaigns'],['compass','发现','Discover'],['user','我的','My']];const current=items.find(x=>x[0]===clientNav)||items[0];return `<section class="customer-portal"><div class="customer-portal-content"><div class="customer-portal-icon">${icon(current[0])}</div><h2>${T(current[1],current[2])}</h2></div><nav class="customer-nav" aria-label="${T('客户官网','Customer portal')}">${items.map(([key,zh,en])=>`<button type="button" data-client-nav="${key}" aria-current="${key===clientNav?'page':'false'}">${icon(key)}<span>${T(zh,en)}</span></button>`).join('')}</nav></section>`}
+function customerPortal(){const items=[['home','首页','Home'],['booking','预约','Booking'],['gift','活动','Campaigns'],['compass','发现','Discover'],['user','我的','My']];const current=items.find(x=>x[0]===clientNav)||items[0];const cards=Array.from({length:4},()=>`<button type="button" class="portal-card" aria-label="${T('卡片','Card')}"></button>`).join('');return `<section class="customer-portal"><div class="portal-card-scroll">${cards}</div><div class="customer-portal-content"><div class="customer-portal-icon">${icon(current[0])}</div><h2>${T(current[1],current[2])}</h2></div><nav class="customer-nav" aria-label="${T('客户官网','Customer portal')}">${items.map(([key,zh,en])=>`<button type="button" data-client-nav="${key}" aria-current="${key===clientNav?'page':'false'}">${icon(key)}<span>${T(zh,en)}</span></button>`).join('')}</nav></section>`}
 function websitePage(){const mode=bookingMode;let html=`<div class="booking-head"><h1>${T('官网','Website')}</h1><div class="booking-modes"><button type="button" data-website-mode="client" aria-pressed="${mode==='client'}">${T('官网展示','Website')}</button><button type="button" data-website-mode="admin" aria-pressed="${mode==='admin'}">${T('后台设置','Back office')}</button></div></div>`;html+=mode==='admin'?renderGroups(4):customerPortal();app.innerHTML=html;}function employeeSwitcher(){const modes=[['staff-0','员工一','Staff 1'],['staff-1','员工二','Staff 2'],['staff-2','员工三','Staff 3'],['staff-3','员工四','Staff 4'],['reception','前台','Reception'],['permissions','后台设置','Back office']];return `<div class="employee-switcher">${modes.map(([v,z,e])=>`<button type="button" data-employee-mode="${v}" aria-pressed="${employeeMode===v}">${T(z,e)}</button>`).join('')}</div>`;}
 function employeePermissions(){return `<section class="employee-permissions"><h2>${T('后台权限','Permissions')}</h2><div class="permission-grid">${[['查看预约','View bookings'],['预约操作','Booking actions'],['数据访问','Data access'],['员工管理','Staff management']].map(([z,e])=>`<div class="permission-card"><span>${T(z,e)}</span><small>${T('待开发','Planned')}</small></div>`).join('')}</div></section>`;}
 function shortcutRail(){
@@ -41,6 +52,7 @@ function shortcutRail(){
   return `<div class="drive-shortcut-bar"><div class="drive-shortcut-scroll">${cards.map(([id,name,iconK])=>{const sel=activeShortcut===id;return `<button type="button" class="drive-shortcut${sel?' file-folder-selected':''}" data-shortcut="${id}" aria-pressed="${String(sel)}"><span class="drive-shortcut-cover">${iconK?icon(iconK):folderGlyph}</span><span class="drive-shortcut-label"><span class="drive-shortcut-name">${name}</span><span class="drive-shortcut-count">0</span></span></button>`}).join('')}</div><button type="button" class="drive-shortcut drive-shortcut-new" data-action="shortcuts-manage" aria-label="${T('新增功能卡片','Add shortcut')}">${folderGlyph}<span class="drive-shortcut-new-label">${T('新增','Add')}</span></button></div>`;
 }
 function adminShortcutPanel(){
+  if(activeShortcut==='roster')return `${shortcutRail()}<section class="shortcut-content">${rosterPanel()}</section>`;
   const p=shortcutPool.find(x=>x[0]===activeShortcut);
   const content=activeShortcut==='all'
     ? `<div class="shortcut-empty">${T('选择上方功能卡片查看对应内容。','Select a shortcut above to see its content.')}</div>`
@@ -52,6 +64,70 @@ function openShortcutsManage(){
   dialog.querySelector('[data-dialog=close]').onclick=()=>dialog.close();
   dialog.querySelector('[data-shortcut-save]').onclick=()=>{shownShortcuts=[...dialog.querySelectorAll('[data-shortcut-toggle]:checked')].map(x=>x.dataset.shortcutToggle);try{localStorage.setItem('goldy.marketing.shortcuts.v1',JSON.stringify(shownShortcuts))}catch{}dialog.close();calendar()};
   dialog.showModal();
+}
+
+/* 20261220-1040: roster (排班) panel inside Back-office view. */
+function rosterPanel(){
+  const modes=[['week','周排班','Week'],['month','月排班','Month'],['fixed','固定排班','Fixed'],['custom','自定义排班','Custom']];
+  const tabs=`<div class="roster-modes">${modes.map(([v,z,e])=>`<button type="button" data-roster-mode="${v}" aria-pressed="${rosterMode===v}">${T(z,e)}</button>`).join('')}</div>`;
+  const body=rosterMode==='week'?rosterWeek():rosterMode==='month'?rosterMonth():rosterMode==='fixed'?rosterFixed():rosterCustom();
+  return `<section class="roster-panel">${tabs}${body}</section>`;
+}
+function rosterCellHtml(cell){
+  const [type]=cell;
+  if(type==='work')return `<td class="roster-cell roster-work"><span>${cell[1]}</span><span>${cell[2]}</span></td>`;
+  if(type==='rest')return `<td class="roster-cell roster-rest">${T('休息','Rest')}</td>`;
+  if(type==='leave')return `<td class="roster-cell roster-leave">${T('请假','Leave')}</td>`;
+  return `<td class="roster-cell roster-none" title="${T('未排班','Unassigned')}">+</td>`;
+}
+function rosterWeek(){
+  const heads=rosterDays.map(([z,e,d])=>`<th class="roster-col-head">${T(z,e)}<span class="roster-date">${d}</span></th>`).join('');
+  const rows=rosterStaff.map((staff,ri)=>{
+    const row=rosterGrid[ri]||Array(7).fill(['none']);
+    const cells=row.map((cell,ci)=>rosterCellHtml(cell)).join('');
+    return `<tr><td class="roster-name"><input class="roster-name-input" data-roster-staff="${ri}" value="${T(...staff)}" aria-label="${T('员工姓名','Staff name')}"></td>${cells}</tr>`;
+  }).join('');
+  return `
+  <div class="roster-nav"><button type="button" data-roster-nav="prev" aria-label="${T('上一周','Previous week')}">‹</button><span class="roster-range">12/21 – 12/27</span><button type="button" data-roster-nav="next" aria-label="${T('下一周','Next week')}">›</button><button type="button" data-roster-nav="today">${T('今天','Today')}</button><button type="button" data-roster-nav="week">${T('本周','This week')}</button></div>
+  <div class="roster-stats">
+    <div class="roster-stat"><strong>5 ${T('人','people')}</strong><small>${T('排班人数','Assigned')}</small></div>
+    <div class="roster-stat"><strong>202.5 h</strong><small>${T('排班工时','Hours')}</small></div>
+    <div class="roster-stat"><strong>1 ${T('人','people')}</strong><small>${T('请假人数','On leave')}</small></div>
+  </div>
+  <div class="roster-table-scroll"><table class="roster-table"><thead><tr><th class="roster-name-head"><span>${T('员工姓名','Staff')}</span><button type="button" data-roster-add title="${T('新增员工','Add staff')}">+</button></th>${heads}</tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="roster-legend"><span><i class="lg-work"></i>${T('上班','Work')}</span><span><i class="lg-rest"></i>${T('休息','Rest')}</span><span><i class="lg-leave"></i>${T('请假','Leave')}</span><span><i class="lg-none"></i>${T('未排班','Unassigned')}</span></div>
+  <div class="roster-actions"><button type="button" data-roster-copy>${T('复制上周','Copy last week')}</button><button type="button" class="primary" data-roster-publish>${T('发布排班','Publish roster')}</button></div>`;
+}
+function rosterMonth(){return `<div class="shortcut-empty"><p>${T('月排班待开发','Monthly roster coming soon')}</p></div>`;}
+function rosterDayGroup(onCount){
+  const days=['周一','周二','周三','周四','周五','周六','周日'];
+  return `<div class="roster-day-group">${days.map((d,i)=>`<button type="button" data-roster-day="${i}" class="${i<onCount?'on':''}">${d}</button>`).join('')}</div>`;
+}
+function rosterFixed(){
+  const cycle=rosterCycle.map(([z,e],i)=>`<label class="roster-radio"><input type="radio" name="roster-cycle" data-roster-cycle="${i}" ${i===0?'checked':''}><span>${T(z,e)}</span></label>`).join('');
+  return `<div class="roster-card">
+    <h3>${T('固定排班示例','Fixed shift example')}</h3>
+    <label class="roster-field">${T('员工姓名','Staff')}<input class="roster-name-input" value="${T(...rosterStaff[0])}"></label>
+    <p class="roster-field-label">${T('选择每周工作日','Select weekdays')}</p>
+    ${rosterDayGroup(5)}
+    <div class="roster-time-row"><label class="roster-field">${T('上班时间','Start')}<input type="time" value="09:00"></label><label class="roster-field">${T('下班时间','End')}<input type="time" value="17:00"></label></div>
+    <p class="roster-field-label">${T('循环方式','Repeat')}</p>
+    <div class="roster-cycle-group">${cycle}</div>
+    <p class="roster-hint">${T('已选择每周 5 个工作日。','5 weekdays selected.')}</p>
+    <p class="roster-desc">${T('固定排班是长期规律，例如每周一、三、五上班，系统自动重复生成。','Fixed shifts are recurring weekly; the system repeats them automatically.')}</p>
+  </div>`;
+}
+function rosterCustom(){
+  return `<div class="roster-card">
+    <h3>${T('自定义排班示例','Custom shift example')}</h3>
+    <label class="roster-field">${T('员工姓名','Staff')}<select>${rosterStaff.map(([z,e])=>`<option>${T(z,e)}</option>`).join('')}</select></label>
+    <div class="roster-time-row"><label class="roster-field">${T('开始日期','Start date')}<input type="date" value="2026-12-21"></label><label class="roster-field">${T('结束日期','End date')}<input type="date" value="2026-12-24"></label></div>
+    <p class="roster-field-label">${T('选择日期范围内的工作日','Select weekdays in range')}</p>
+    ${rosterDayGroup(5)}
+    <div class="roster-time-row"><label class="roster-field">${T('上班时间','Start')}<input type="time" value="10:00"></label><label class="roster-field">${T('下班时间','End')}<input type="time" value="18:00"></label></div>
+    <div class="roster-time-row"><label class="roster-field">${T('休息开始','Break start')}<input type="time" value="12:00"></label><label class="roster-field">${T('休息结束','Break end')}<input type="time" value="12:30"></label></div>
+    <p class="roster-desc">${T('自定义排班只针对自己选定的日期生效，不会永久重复。','Custom shifts apply only to the selected dates and do not repeat permanently.')}</p>
+  </div>`;
 }
 function calendar(){const current=now(),minutes=(current.getHours()-9)*60+current.getMinutes();const slotH=SLOT_H*calScale,k=slotH/5;let html=`${employeeSwitcher()}${GoldyTime.markup({value:homeTime,period:homeMode,lang,theme:'green'})}${bookingOverview()}<div class="calendar-scroll" tabindex="0" aria-label="${T('预约日历，可横向和纵向滚动','Booking calendar, scroll horizontally and vertically')}"><div class="calendar-grid" style="--slot-h:${slotH}px;--grid-h:${109*slotH}px"><div class="corner">${T('时间','Time')}</div>${staff.map(s=>`<div class="staff-head">${T(...s)}</div>`).join('')}<div class="time-axis">${Array.from({length:109},(_,i)=>`<span class="time-label" style="top:${i*slotH}px">${clock(i*5)}</span>`).join('')}</div>`;
 for(let c=0;c<staff.length;c++){html+=`<div class="staff-col">${Array.from({length:108},(_,i)=>`<button class="slot" type="button" style="top:${i*slotH}px;height:${slotH}px" data-slot="${c}:${i*5}" aria-label="${T(...staff[c])} ${clock(i*5)} ${T('新增预约','New booking')}"></button>`).join('')}${Array.from({length:10},(_,i)=>`<div class="hour-line" style="top:${i*12*slotH}px"></div>`).join('')}`;for(const b of bookings.filter(b=>b.date===selectedDate&&b.staff===c)){html+=`<button type="button" class="booking" data-booking="${b.id}" data-type="${b.type}" data-start="${b.start}" data-end="${b.end}" style="top:${b.start*k+1}px;height:${(b.end-b.start)*k-2}px"><span>${clock(b.start)}–${clock(b.end)}</span><strong>${guest(b.guest)}</strong><span>${T(...services[b.type])}</span><span>${b.end-b.start}${T('分钟',' min')}</span></button>`;}if(selectedDate===dateKey(current)&&minutes>=0&&minutes<600)html+=`<div class="now-line" data-minutes="${minutes}" style="top:${minutes*k}px"></div>`;html+='</div>';}html+=`</div></div><div class="legend">${services.map((s,i)=>`<span><i style="background:${colors[i]}"></i>${T(...s)}</span>`).join('')}</div>`;app.innerHTML=employeeMode==='permissions'?employeeSwitcher()+adminShortcutPanel():html;const sc=app.querySelector('.calendar-scroll');if(sc){sc.scrollTop=scrollTop;sc.scrollLeft=scrollLeft;bindPinch(sc);}}
@@ -80,7 +156,7 @@ function bindPinch(sc){
   sc.addEventListener('touchend',()=>{d0=0});
   sc.addEventListener('dblclick',()=>{if(calScale!==1){calScale=1;calendar()}});
 }
-function go(i){profileOpen=false;bookingMode='client';employeeMode='reception';activeShortcut='all';tab=i;render();window.scrollTo(0,0)}
+function go(i){profileOpen=false;bookingMode='client';employeeMode='reception';activeShortcut='all';rosterMode='week';tab=i;render();window.scrollTo(0,0)}
 function openBusinessProfile(){tab=3;profileOpen=true;render();window.scrollTo(0,0)}
 function renderBusinessProfile(){
  app.innerHTML=`<div class="page-heading gdc-page-heading"><h1>${T('商家资料','Business profile')}</h1><button type="button" class="gdc-back" data-action="business-profile-back">${T('‹ 返回运营','‹ Back to Operations')}</button></div>`;
@@ -91,7 +167,7 @@ function renderBusinessProfile(){
 window.addEventListener('goldy:marketing-account-state',()=>{if(tab===3&&profileOpen)renderBusinessProfile()});
 function openBooking(b=null,c=0,s=0){const item=b||{id:null,date:selectedDate,staff:c,start:s,end:Math.min(s+60,600),guest:12,type:0};dialog.innerHTML=`<div class="dialog-row"><h2>${b?T('预约详情','Booking details'):T('新增预约','New booking')}</h2><button class="close" type="button" data-dialog="close" aria-label="${T('关闭','Close')}">×</button></div><form id="booking-form" class="form-grid"><label>${T('日期','Date')}<input name="date" type="date" value="${item.date}" required></label><label>${T('员工','Staff')}<select name="staff">${staff.map((v,i)=>`<option value="${i}" ${i===item.staff?'selected':''}>${T(...v)}</option>`).join('')}</select></label><label>${T('客户','Client')}<select name="guest">${[...new Set([...Array.from({length:20},(_,i)=>i+1),item.guest])].map(v=>`<option value="${v}" ${v===item.guest?'selected':''}>${guest(v)}</option>`).join('')}</select></label><label>${T('服务','Service')}<select name="type">${services.map((v,i)=>`<option value="${i}" ${i===item.type?'selected':''}>${T(...v)}</option>`).join('')}</select></label><label>${T('开始时间','Start time')}<input name="start" type="time" value="${clock(item.start)}" min="09:00" max="18:45" required></label><label>${T('结束时间','End time')}<input name="end" type="time" value="${clock(item.end)}" min="09:15" max="19:00" required></label><p id="form-error" class="error" role="alert"></p><div class="form-actions"><button class="primary" type="submit">${T('保存预约','Save booking')}</button>${b?`<button type="button" data-dialog="delete">${T('取消此预约','Cancel booking')}</button>`:''}</div></form>`;dialog.querySelector('[data-dialog=close]').onclick=()=>dialog.close();if(b)dialog.querySelector('[data-dialog=delete]').onclick=()=>{bookings=bookings.filter(x=>x.id!==b.id);dialog.close();render()};$('booking-form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.currentTarget),draft={id:item.id||++serial,date:String(f.get('date')),staff:+f.get('staff'),guest:+f.get('guest'),type:+f.get('type'),start:parseTime(String(f.get('start'))),end:parseTime(String(f.get('end')))};const invalid=!(draft.start>=0&&draft.end<=600&&draft.end>draft.start);if(invalid||bookings.some(x=>x.id!==item.id&&x.date===draft.date&&x.staff===draft.staff&&x.start<draft.end&&x.end>draft.start)){$('form-error').textContent=invalid?T('请选择营业时间内的有效时段。','Choose a valid time within opening hours.'):T('此员工该时段已有预约，请调整时间。','This staff member already has a booking at that time.');return}bookings=bookings.filter(x=>x.id!==draft.id);bookings.push(draft);selectedDate=draft.date;dialog.close();go(0)};dialog.showModal();}
 document.addEventListener('goldy:timechange',e=>{if(!e.target.classList.contains('gt-green'))return;const {value,period}=e.detail;homeTime=value;homeMode=period;try{localStorage.setItem('goldy.marketing.report-period',period)}catch{}if(tab===0)calendar();else render()});
-nav.onclick=e=>{const b=e.target.closest('[data-tab]');if(b)go(+b.dataset.tab)};app.onclick=e=>{const b=e.target.closest('button');if(!b)return;const sc=app.querySelector('.calendar-scroll');if(sc){scrollTop=sc.scrollTop;scrollLeft=sc.scrollLeft}if(b.dataset.employeeMode){employeeMode=b.dataset.employeeMode;calendar()}else if(b.dataset.shortcut){activeShortcut=b.dataset.shortcut;if(b.dataset.shortcut==='new'){openBooking()}else calendar()}else if(b.dataset.action==='shortcuts-manage'){openShortcutsManage()}else if(b.dataset.websiteMode){bookingMode=b.dataset.websiteMode;websitePage()}else if(b.dataset.bookingMode){bookingMode=b.dataset.bookingMode;calendar()}else if(b.dataset.clientNav){clientNav=b.dataset.clientNav;calendar()}else if(b.dataset.date){selectedDate=offsetDate(selectedDate,+b.dataset.date);calendar()}else if(b.dataset.action==='today'){selectedDate=dateKey(now());calendar()}else if(b.dataset.action==='business-profile'){openBusinessProfile()}else if(b.dataset.action==='business-profile-back'){go(3)}else if(b.dataset.action==='calendar'){go(0)}else if(b.dataset.action==='new'){if(tab!==0)go(0);bookingMode='admin';calendar();openBooking()}else if(b.dataset.slot){const [c,s]=b.dataset.slot.split(':').map(Number);openBooking(null,c,s)}else if(b.dataset.booking){const x=bookings.find(x=>x.id===+b.dataset.booking);if(x)openBooking(x)}};app.onchange=e=>{if(e.target.id==='calendar-date'&&e.target.value){selectedDate=e.target.value;calendar()}};
+nav.onclick=e=>{const b=e.target.closest('[data-tab]');if(b)go(+b.dataset.tab)};app.onclick=e=>{const b=e.target.closest('button');if(!b)return;const sc=app.querySelector('.calendar-scroll');if(sc){scrollTop=sc.scrollTop;scrollLeft=sc.scrollLeft}if(b.dataset.employeeMode){employeeMode=b.dataset.employeeMode;calendar()}else if(b.dataset.shortcut){activeShortcut=b.dataset.shortcut;if(b.dataset.shortcut==='new'){openBooking()}else calendar()}else if(b.dataset.rosterMode){rosterMode=b.dataset.rosterMode;calendar()}else if(b.dataset.rosterAdd){rosterStaff.push([T('员工','Staff'),T('员工','Staff')]);rosterGrid.push(Array(7).fill(['none']));calendar()}else if(b.dataset.rosterDay){b.classList.toggle('on')}else if(b.dataset.action==='shortcuts-manage'){openShortcutsManage()}else if(b.dataset.websiteMode){bookingMode=b.dataset.websiteMode;websitePage()}else if(b.dataset.bookingMode){bookingMode=b.dataset.bookingMode;calendar()}else if(b.dataset.clientNav){clientNav=b.dataset.clientNav;calendar()}else if(b.dataset.date){selectedDate=offsetDate(selectedDate,+b.dataset.date);calendar()}else if(b.dataset.action==='today'){selectedDate=dateKey(now());calendar()}else if(b.dataset.action==='business-profile'){openBusinessProfile()}else if(b.dataset.action==='business-profile-back'){go(3)}else if(b.dataset.action==='calendar'){go(0)}else if(b.dataset.action==='new'){if(tab!==0)go(0);bookingMode='admin';calendar();openBooking()}else if(b.dataset.slot){const [c,s]=b.dataset.slot.split(':').map(Number);openBooking(null,c,s)}else if(b.dataset.booking){const x=bookings.find(x=>x.id===+b.dataset.booking);if(x)openBooking(x)}};app.onchange=e=>{if(e.target.id==='calendar-date'&&e.target.value){selectedDate=e.target.value;calendar()}else if(e.target.dataset.rosterStaff!==undefined){const n=e.target.value.trim()||T('员工','Staff');rosterStaff[+e.target.dataset.rosterStaff]=[n,n]}};
 window.GoldyOnboardingAdapter={accountIdentity:{name:'goldy-marketing-registration-pilot',config:{apiKey:'AIzaSyApRDV2p1FXiQ_HjxpqFaRog2Su6ITc-lk',authDomain:'goldy-apps-account.firebaseapp.com',projectId:'goldy-apps-account',appId:'1:374148900270:web:028f906aed275d9214d43f'},stateEvent:'goldy:marketing-account-state'},openSettings:()=>window.GoldyOnboarding?.openTheme(),openBusinessProfile,get hasLanguageButtons(){return true},set(v){this.restore(v);return true},restore(v){lang=v==='en'?'en':'zh';for(const l of ['en','zh'])$(l)?.setAttribute('aria-pressed',String(v===l));render()}};for(const l of ['en','zh'])$(l)?.addEventListener('click',()=>window.GoldyOnboarding?.setLanguage(l));render();
 })();
 
