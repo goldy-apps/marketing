@@ -1,0 +1,37 @@
+/* Scoped incremental styling. Does NOT touch original header, roster, footer or admin cards. */
+#marketing-app .legend.goldy-service-trigger{display:flex;align-items:center;justify-content:flex-start;gap:6px}
+#marketing-app .goldy-service-trigger button{border:0;background:transparent;padding:0;color:var(--ink);font-size:inherit;line-height:inherit}
+#marketing-app .goldy-color-grid{display:grid;grid-template-columns:repeat(2,5px);gap:2px}
+#marketing-app .goldy-color-grid i{width:5px;height:5px;display:block}
+#marketing-app .goldy-incremental-page{padding:3px 0 18px}
+#marketing-app .goldy-appointment-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:5px 0 10px}
+#marketing-app .goldy-appointment-tabs button{font-size:11px;line-height:1.1;height:32px;padding:1px 2px;border-radius:4px;white-space:nowrap}
+#marketing-app .goldy-appointment-tabs button[aria-current="page"]{background:var(--highlight,#9ed8ac);border-color:var(--brand,#286745)}
+#marketing-app .goldy-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#marketing-app .goldy-form-grid label{display:grid;gap:3px;font-size:12px;min-width:0}
+#marketing-app .goldy-form-grid input,#marketing-app .goldy-form-grid select,#marketing-app .goldy-form-grid textarea{width:100%;min-width:0;padding:6px;border:1px solid var(--edge);border-radius:6px;background:white;color:var(--ink);font-size:13px}
+#marketing-app .goldy-form-grid .goldy-full{grid-column:1/-1}
+#marketing-app .goldy-form-grid input[readonly]{background:#eef4ee}
+#marketing-app .goldy-row{display:flex;gap:5px;align-items:center;margin:8px 0;flex-wrap:wrap}
+#marketing-app .goldy-row button{padding:6px 9px;font-size:12px}
+#marketing-app .goldy-row button[aria-pressed="true"]{background:var(--highlight);border-color:var(--brand)}
+#marketing-app .goldy-labelrow{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:12px 0 6px}
+#marketing-app .goldy-incremental-page h2{margin:0;font-size:15px}
+#marketing-app .goldy-incremental-page h3{font-size:14px;margin:12px 0 7px}
+#marketing-app .goldy-panel{background:white;border:1px solid var(--edge);border-radius:8px;padding:10px;margin:8px 0}
+#marketing-app .goldy-notice{color:#986323;font-size:12px;padding:7px 0}
+#marketing-app .goldy-actions{display:flex;gap:8px;margin-top:14px}
+#marketing-app .goldy-actions button{flex:1}
+#marketing-app .goldy-actions .primary{background:var(--brand);color:white}
+#marketing-app .goldy-service-line{display:flex;gap:6px;align-items:center;margin:8px 0}
+#marketing-app .goldy-service-line input[type=text]{flex:1;min-width:0}
+#marketing-app .goldy-service-line input[type=color]{width:44px;height:37px;padding:2px}
+#marketing-app .goldy-pay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#marketing-app .goldy-pay-grid label{display:grid;gap:3px;font-size:12px}
+#marketing-app .goldy-pay-grid input{width:100%;min-width:0;padding:6px}
+#marketing-app .goldy-total-row{display:grid;grid-template-columns:1fr 2fr;gap:7px}
+#marketing-app .goldy-total-row label{display:grid;gap:3px;font-size:12px}
+#marketing-app .goldy-total-row input{width:100%;min-width:0;padding:6px}
+#marketing-app .goldy-human-canvas{width:100%;height:240px;display:block;background:#fff;border:1px solid var(--edge);border-radius:6px;touch-action:none}
+#marketing-app .goldy-small{font-size:11px;color:var(--muted)}
+#marketing-app .goldy-error{color:#aa3030;font-size:12px}
