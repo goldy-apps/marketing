@@ -198,10 +198,11 @@ function bindPinch(vp){
 }
 function go(i){profileOpen=false;bookingMode='client';employeeMode='reception';activeShortcut='all';rosterMode='week';tab=i;render();window.scrollTo(0,0)}
 function openBusinessProfile(){tab=3;profileOpen=true;render();window.scrollTo(0,0)}
+window.GoldyAppPrefsActions={profile:openBusinessProfile};
 function renderBusinessProfile(){
  app.innerHTML=`<div class="page-heading gdc-page-heading"><h1>${T('商家资料','Business profile')}</h1><button type="button" class="gdc-back" data-action="business-profile-back">${T('‹ 返回运营','‹ Back to Operations')}</button></div>`;
  const center=window.GoldyDataCenter;
- if(center)app.append(center.mount({lang,user:(window.GoldyAccount||window.GoldyMarketingAccount)?.state(),openAccount:()=>document.getElementById('goldy-header-account')?.click()}));
+ if(center){const pane=center.mount({lang,user:window.GoldyAccount?.diagnostics?.().ready===true&&window.GoldyAccount?.state()?.emailVerified?window.GoldyAccount.state():null,openAccount:()=>window.GoldyCompactPrefs?.open('me')});const cards=pane.querySelectorAll('.gdc-card');const notice=document.createElement('p');notice.className='gdc-note';notice.textContent=T('营销业务目前为演示；本机偏好保留。','Marketing is currently a demo; local preferences are retained.');pane.replaceChildren(cards[0],notice);app.append(pane)}
  else{const p=document.createElement('p');p.className='gdc-note';p.textContent=T('商家资料加载失败，请刷新重试。','Business profile failed to load. Refresh and try again.');app.append(p)}
 }
 window.addEventListener('goldy:marketing-account-state',()=>{if(tab===3&&profileOpen)renderBusinessProfile()});
